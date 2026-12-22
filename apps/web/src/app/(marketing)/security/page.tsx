@@ -71,24 +71,21 @@ function Header(): React.ReactElement {
 function HipaaStance(): React.ReactElement {
   return (
     <section aria-labelledby="hipaa-heading" className="page-container page-section split">
-      <h2 id="hipaa-heading">Patient names never reach our application logs.</h2>
+      <h2 id="hipaa-heading">How we handle patient data today.</h2>
       <div className="reading">
         <p>
-          The <code className="font-mono text-[0.95em] text-black">@dentabill/logger</code> package
-          redacts patient names, dates of birth, member IDs, and Social Security numbers before any
-          log line leaves the runtime. The redaction is applied at the transport layer, so an
-          application engineer who forgets cannot leak PHI through a stray{' '}
-          <code className="font-mono text-[0.95em] text-black">console.log</code>.
+          When you upload a CSV, the whole file, including patient dates of birth, is sent to our
+          API to be read. We do not save the full date of birth in the claim record; we save the
+          birth year and a keyed hash of the date. Claim records, including member IDs, are kept in
+          a database with encrypted storage.
         </p>
         <p>
-          Patient dates of birth are hashed with a per-organisation secret before they leave the
-          dashboard. The DOB never touches our database in plain text. We use the hash for IVR
-          identity verification with the payer; we cannot reverse it.
+          Our API logger masks a set list of sensitive fields. It is a safeguard, not a guarantee:
+          it does not catch patient data in free text or in every field.
         </p>
         <p>
-          Every database read is org-scoped at a layer below the application. Cross-tenant access is
-          a build-time error, not a code review heuristic. A developer cannot accidentally read
-          another organisation&apos;s data even if the application code is wrong.
+          When you open claims in the dashboard, our API returns only those that belong to your
+          organisation.
         </p>
         <p>
           Calls are simulated today, so there are no recordings of real conversations. Your BAA will

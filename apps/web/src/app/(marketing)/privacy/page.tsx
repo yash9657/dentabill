@@ -6,7 +6,7 @@ import { LegalDoc } from '../../../components/marketing/index.js';
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'DentaBill privacy policy. We collect the minimum information needed to follow up on claims, never sell patient data, and redact PHI from logs at the runtime layer.',
+    'DentaBill privacy policy. We collect the minimum information needed to follow up on claims, never sell patient data, and do not save full dates of birth in claim records.',
   alternates: { canonical: '/privacy' },
 };
 
@@ -31,7 +31,7 @@ export default function PrivacyPage(): React.ReactElement {
     <LegalDoc
       eyebrow="Privacy"
       title="A short, honest privacy policy."
-      lede="DentaBill collects the minimum information needed to follow up on dental claims. Calls are simulated today, so please use made-up patient data. We do not sell patient data. PHI is redacted from our logs by the runtime, before any application code can see it."
+      lede="DentaBill collects the minimum information needed to follow up on dental claims. Calls are simulated today, so please use made-up patient data. We do not sell patient data."
       effective={EFFECTIVE_DATE}
     >
       <h2>Information we collect</h2>
@@ -43,9 +43,10 @@ export default function PrivacyPage(): React.ReactElement {
           or by Clerk during authentication.
         </li>
         <li>
-          <strong>Claim information.</strong> The claims you upload via CSV. We hash patient dates
-          of birth with a per-organisation secret before they leave your dashboard, so the DOB never
-          touches our database in plain text. Member IDs are encrypted at rest.
+          <strong>Claim information.</strong> The claims you upload via CSV. The whole file,
+          including patient dates of birth, is sent to our API to be read. We do not save the full
+          date of birth in the claim record; we save the birth year and a keyed hash of the date.
+          Claim records, including member IDs, are kept in a database with encrypted storage.
         </li>
         <li>
           <strong>Operational information.</strong> Transcripts and structured summaries of calls.
@@ -55,7 +56,7 @@ export default function PrivacyPage(): React.ReactElement {
       <p>
         We also collect the usual technical data a web application gathers from a browser: IP
         address, user agent, and the actions you take inside the dashboard. We use it for debugging,
-        fraud prevention, and product analytics. PHI never appears in this stream.
+        fraud prevention, and product analytics.
       </p>
 
       <h2>How we use information</h2>
@@ -78,17 +79,16 @@ export default function PrivacyPage(): React.ReactElement {
       </p>
       <ul>
         <li>
-          The <code className="font-mono text-[0.95em] text-black">@dentabill/logger</code> package
-          redacts PHI before any log line leaves the runtime. An application engineer who forgets
-          cannot leak PHI through a stray log statement.
+          Our API logger masks a set list of sensitive fields. It is a safeguard, not a guarantee:
+          it does not catch patient data in free text or in every field.
         </li>
         <li>
-          Patient DOBs are hashed with a per-organisation secret. We use the hash for IVR identity
-          verification with the payer; we cannot reverse it.
+          Our API receives the full date of birth in your CSV. It saves the birth year and a keyed
+          hash in the claim record, not the full date.
         </li>
         <li>
-          Every database read is org-scoped at a layer below the application. Cross-tenant access is
-          a build-time error, not a code review heuristic.
+          When you open claims in the dashboard, our API returns only those that belong to your
+          organisation.
         </li>
         <li>
           We sign a BAA before any real patient data is used. It sets how long call recordings are
@@ -125,18 +125,16 @@ export default function PrivacyPage(): React.ReactElement {
         simulated.
       </p>
       <p>
-        You can delete an organisation, including all of its claim and call data, from the Settings
-        page in the dashboard. Deletion is hard delete, not soft delete: the rows are removed from
-        the primary database, and recordings are purged from object storage within seven days.
-        Backups roll off within thirty days.
+        To ask us to delete an organisation and its claim and call data, write to us through{' '}
+        <a href="/contact">our contact form</a>.
       </p>
 
       <h2>Your rights</h2>
       <p>
         You have the right to access, correct, and delete your information. For account information,
-        the controls are in the dashboard. For claim information that needs to be corrected (typo in
-        patient name, wrong member ID), edit the row in the claim detail page; we audit-log the
-        change. For deletion, see the previous section.
+        the controls are in the dashboard. To correct claim information, such as a wrong member ID,
+        write to us through <a href="/contact">our contact form</a>. For deletion, see the previous
+        section.
       </p>
       <p>
         If you are a California resident exercising rights under the CCPA, write to us through{' '}

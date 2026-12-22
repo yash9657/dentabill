@@ -16,7 +16,7 @@ describe('/security', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /patient names never reach our application logs/i,
+        name: /how we handle patient data today/i,
       }),
     ).toBeInTheDocument();
     expect(
@@ -31,6 +31,13 @@ describe('/security', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: /soc 2 and the public status page/i }),
     ).toBeInTheDocument();
+  });
+
+  it('says what happens to dates of birth without claiming they stay in the browser', () => {
+    const { container } = render(<SecurityPage />);
+    expect(container).toHaveTextContent(/whole file, including patient dates of birth, is sent/i);
+    expect(container).toHaveTextContent(/do not save the full date of birth in the claim record/i);
+    expect(container).not.toHaveTextContent(/before they leave|cannot leak|build-time error/i);
   });
 
   it('renders the sub-processor table with three columns and every vendor in use', () => {

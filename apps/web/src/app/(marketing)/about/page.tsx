@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const PRINCIPLES = [
   {
     title: 'PHI is the boundary',
-    body: 'Patient names, DOB, SSN, member IDs never reach our logs. Database access is org-scoped at the layer below the application, so cross-tenant access is a build-time error, not a code review heuristic. We assume any feature that requires us to log PHI is the wrong feature.',
+    body: 'We do not save full dates of birth in claim records, our API logger masks a set list of sensitive fields, and the dashboard shows you only claims that belong to your organisation. We assume any feature that requires us to log PHI is the wrong feature.',
   },
   {
     title: 'Calls are work, not magic',

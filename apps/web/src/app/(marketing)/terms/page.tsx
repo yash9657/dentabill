@@ -101,8 +101,8 @@ export default function TermsPage(): React.ReactElement {
 
       <h2>6. Term and termination</h2>
       <p>
-        Either party can terminate the agreement at any time. To terminate your account, delete it
-        from the Settings page or write to us through <a href="/contact">our contact form</a>.
+        Either party can terminate the agreement at any time. To terminate your account, write to us
+        through <a href="/contact">our contact form</a>.
       </p>
       <p>
         On termination, we ship an export of your data in CSV the same business day and delete it

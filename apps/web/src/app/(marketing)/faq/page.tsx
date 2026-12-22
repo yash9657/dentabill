@@ -124,7 +124,7 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
       },
       {
         q: 'What patient information do you actually store?',
-        a: 'The minimum needed to call the payer. Patient dates of birth are hashed with a per-organisation secret before they leave your dashboard; the DOB never reaches our database in plain text. Member IDs are encrypted at rest. Patient names never reach our application logs.',
+        a: 'The claim details in your CSV that we need to follow up, such as claim number, member ID, procedure codes, amount and dates. The whole file is sent to our API, including dates of birth. We do not save the full date of birth in the claim record; we save the birth year and a keyed hash of the date.',
       },
       {
         q: 'How long are call recordings kept?',

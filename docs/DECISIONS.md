@@ -2424,3 +2424,8 @@ live sites (`docs/HANDOFF_LANDING_REDESIGN.md`), and the owner chose “Live cal
 4. `/v1/contact` emails the team through Resend and acks only when Resend accepts. In production it
    answers 503 until `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` are set.
 5. The placeholder `dentabill.example` mailboxes are replaced by the contact form.
+6. Public data-handling copy follows the code. The browser sends the whole CSV to the API, which
+   saves the birth year and a keyed SHA-256 of the date of birth (one secret per deployment, mixed
+   with the organisation ID), not the full date. Pages claim storage-level encryption only, describe
+   the logger as a field mask, and send deletion and correction requests to the contact form because
+   the dashboard can do neither for stored claim data.
