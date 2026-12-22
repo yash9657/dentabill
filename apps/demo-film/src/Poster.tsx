@@ -23,14 +23,14 @@ export function Poster(): React.ReactElement {
 
       <div style={{ position: 'absolute', left: 120, top: 200, width: 880 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Mark size={48} color={C.mint} />
+          <Mark size={48} color={C.highlight} />
           <span style={{ fontSize: 34, fontWeight: 600, color: C.inkInverse }}>DentaBill</span>
         </div>
         <h1
           style={{
             fontFamily: FONT_DISPLAY,
-            fontWeight: 400,
-            fontSize: 112,
+            fontWeight: 600,
+            fontSize: 84,
             lineHeight: 1.02,
             letterSpacing: '-0.025em',
             color: C.inkInverse,
@@ -39,13 +39,13 @@ export function Poster(): React.ReactElement {
         >
           It calls the insurer.
           <br />
-          <em style={{ color: C.mint }}>You skip the hold.</em>
+          <span style={{ color: C.highlight }}>You skip the hold.</span>
         </h1>
         <p
           style={{
             fontSize: 34,
             lineHeight: 1.4,
-            color: 'rgba(237,244,235,0.78)',
+            color: 'rgba(255,248,225,0.78)',
             margin: '36px 0 0',
           }}
         >
@@ -59,11 +59,11 @@ export function Poster(): React.ReactElement {
             marginTop: 64,
             padding: '18px 36px 18px 18px',
             borderRadius: 99,
-            background: C.mint,
+            background: C.highlight,
             color: C.brandDeep,
             fontSize: 32,
             fontWeight: 650,
-            boxShadow: '0 20px 60px rgba(143,214,180,0.35)',
+            boxShadow: '0 20px 60px rgba(255,200,31,0.35)',
           }}
         >
           <span
@@ -76,7 +76,7 @@ export function Poster(): React.ReactElement {
               placeItems: 'center',
             }}
           >
-            <Play size={32} color={C.mint} fill={C.mint} style={{ marginLeft: 4 }} />
+            <Play size={32} color={C.highlight} fill={C.highlight} style={{ marginLeft: 4 }} />
           </span>
           Watch the 67-second demo
         </div>
@@ -178,8 +178,8 @@ export function Poster(): React.ReactElement {
             color: C.inkInverse,
           }}
         >
-          <div style={{ fontSize: 18, color: C.mint, fontWeight: 600 }}>Next step</div>
-          <div style={{ fontFamily: FONT_DISPLAY, fontSize: 36, marginTop: 4 }}>
+          <div style={{ fontSize: 18, color: C.highlight, fontWeight: 600 }}>Next step</div>
+          <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 29, marginTop: 4 }}>
             Follow up in 10 business days
           </div>
         </div>
@@ -191,7 +191,7 @@ export function Poster(): React.ReactElement {
           right: 40,
           bottom: 30,
           fontSize: 18,
-          color: 'rgba(237,244,235,0.6)',
+          color: 'rgba(255,248,225,0.6)',
         }}
       >
         Synthetic data · simulated call

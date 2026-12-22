@@ -2,29 +2,29 @@ import { Easing, interpolate, spring } from 'remotion';
 
 /** DESIGN.md tokens. */
 export const C = {
-  brand: '#214e40',
-  brandDeep: '#14342a',
-  brandSoft: '#e5eee7',
-  mint: '#8fd6b4',
-  cream: '#faf8f1',
-  canvas: '#f6f7f3',
+  brand: '#1b1a17',
+  brandDeep: '#0f0e0c',
+  brandSoft: '#ffe9a3',
+  highlight: '#ffc81f',
+  cream: '#ffffff',
+  canvas: '#f6f6f4',
   white: '#ffffff',
-  ink: '#202e2b',
-  grayDark: '#4f605a',
-  grayWarm: '#617068',
-  border: '#d7ded6',
-  borderSubtle: '#e7ebe4',
-  inkInverse: '#edf4eb',
-  success: '#29734f',
-  successSoft: '#e9f3ec',
-  warning: '#93621c',
-  warningSoft: '#fbf0dc',
-  danger: '#ad453d',
-  dangerSoft: '#faeeeb',
+  ink: '#1b1a17',
+  grayDark: '#4c4a44',
+  grayWarm: '#66635b',
+  border: '#dad8d1',
+  borderSubtle: '#eae9e4',
+  inkInverse: '#fff8e1',
+  success: '#1b7a43',
+  successSoft: '#e6f4ea',
+  warning: '#a04a00',
+  warningSoft: '#fdebdc',
+  danger: '#b4232f',
+  dangerSoft: '#fcebec',
 } as const;
 
 export const FONT_BODY = 'Inter, system-ui, sans-serif';
-export const FONT_DISPLAY = 'Newsreader, Georgia, serif';
+export const FONT_DISPLAY = 'Besley, Georgia, serif';
 export const FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 export const FPS = 30;

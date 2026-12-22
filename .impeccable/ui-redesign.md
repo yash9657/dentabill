@@ -1,5 +1,7 @@
 # DentaBill interface redesign
 
+> Palette, typeface and home page superseded on 2026-12-22 by ADR-088 and DESIGN.md.
+
 Scope: all marketing, authentication, onboarding, dashboard, claim/call workflows, reports, settings, shared components, and brand assets. Requested by the user on 2026-10-12. Responsive behavior is a requirement; the hero must be memorable. This is a code-led implementation. No image-generation comp was approved. The Impeccable context and detector launchers were unavailable (permission denied); this brief records the actual built direction, not a claimed generated selection.
 
 ## Direction contract

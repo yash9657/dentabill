@@ -35,7 +35,7 @@ export function HookScene(): React.ReactElement {
             size={104}
             color={C.inkInverse}
             exitAt={44}
-            accent={{ words: ['call'], color: C.mint }}
+            accent={{ words: ['call'], color: C.highlight }}
           />
         </div>
         <div
@@ -53,7 +53,7 @@ export function HookScene(): React.ReactElement {
             style={{
               fontFamily: FONT_BODY,
               fontSize: 30,
-              color: C.mint,
+              color: C.highlight,
               fontWeight: 500,
               display: 'inline-flex',
               alignItems: 'center',
@@ -86,7 +86,7 @@ export function HookScene(): React.ReactElement {
           </div>
         </div>
         <div style={{ position: 'absolute', top: 660, left: 0, right: 0 }}>
-          <Kinetic text="Again." start={78} size={96} color={C.mint} italicWords={['Again']} />
+          <Kinetic text="Again." start={78} size={96} color={C.highlight} />
         </div>
       </div>
       <div

@@ -18,13 +18,13 @@ export function AuthShell({
     <main className="auth-layout">
       <aside className="auth-story">
         <Link href="/" aria-label="DentaBill home">
-          <Wordmark className="text-ink-inverse" />
+          <Wordmark />
         </Link>
         <div>
           <h2>
             Your patients need you.
             <br />
-            <em>Your claims have us.</em>
+            Your claims have us.
           </h2>
           <p>
             A calmer way to manage insurance follow-ups. Bring your claims, let us make the calls,

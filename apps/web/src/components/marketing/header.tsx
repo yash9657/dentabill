@@ -9,7 +9,7 @@ import * as React from 'react';
 import { Wordmark } from './wordmark.js';
 
 /**
- * Marketing site header. Sticky white surface (achromatic per ADR-013)
+ * Marketing site header. Sticky white surface with an ink rule
  * with the wordmark on the left, primary nav in the centre on desktop,
  * and a "Sign in" + "Start free trial" CTA pair on the right. Below
  * `lg`, the centre nav collapses into a hamburger menu that toggles a
@@ -71,7 +71,7 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[76px] w-[calc(100%-40px)] max-w-[1200px] items-center justify-between gap-4 md:w-[calc(100%-5rem)]">
         <Link href="/" aria-label="DentaBill home" className="rounded-sm">
           <Wordmark />
         </Link>

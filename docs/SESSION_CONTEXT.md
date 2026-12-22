@@ -1,6 +1,15 @@
 # Session Context
 
-_Last updated: 2026-10-14 (full-scope goal active; AWS baseline reconciled)._
+_Last updated: 2026-12-22 (new visual identity, ADR-088)._
+
+## 2026-12-22: phone-directory identity and landing revamp (ADR-088)
+
+Branch `feat/marketing-revamp`, cut from `origin/main`. New palette, display face, home page, inner
+public pages, sign-in panel, logos and re-rendered film. Codex's uncommitted W0 work in the main
+checkout was not touched. Next: owner reviews the preview, then merges and deploys.
+
+Open question for the owner: the FAQ and security pages mention Professional and Enterprise tiers
+although the product is free, and list Anthropic for summaries although the README says Fireworks.
 
 ## Current session — W0 implementation on AWS baseline
 

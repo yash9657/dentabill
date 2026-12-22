@@ -69,7 +69,6 @@ export function LogoScene(): React.ReactElement {
             size={64}
             color={C.ink}
             accent={{ words: ['for', 'you'], color: C.brand }}
-            italicWords={['for', 'you']}
           />
         </div>
       </div>

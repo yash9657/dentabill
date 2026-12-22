@@ -47,8 +47,7 @@ export function EndScene(): React.ReactElement {
           stagger={4}
           size={112}
           color={C.inkInverse}
-          accent={{ words: ['handled'], color: C.mint }}
-          italicWords={['handled']}
+          accent={{ words: ['handled'], color: C.highlight }}
         />
       </div>
       <div
@@ -89,7 +88,7 @@ export function EndScene(): React.ReactElement {
           textAlign: 'center',
           fontFamily: FONT_BODY,
           fontSize: 18,
-          color: 'rgba(237,244,235,0.6)',
+          color: 'rgba(255,248,225,0.6)',
           opacity: ramp(f, 60, 75),
         }}
       >

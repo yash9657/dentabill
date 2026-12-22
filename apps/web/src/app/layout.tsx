@@ -1,7 +1,7 @@
 import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Inter, Newsreader } from 'next/font/google';
+import { Besley, Geist_Mono, Inter } from 'next/font/google';
 import * as React from 'react';
 
 import { Providers } from '../components/providers.js';
@@ -18,8 +18,8 @@ import { getServerRequestId, REQUEST_ID_META_NAME } from '../lib/observability/r
  * fallback text immediately instead of waiting for the variable font,
  * keeping LCP under the 2.5s budget from ADR-020.
  *
- * Inter covers body and working UI at 400/500/600/700. Newsreader supplies
- * marketing headings at 400/500, including italic emphasis. Geist Mono is
+ * Inter covers body and working UI at 400/500/600/700. Besley, a
+ * Clarendon slab, supplies marketing headings from its variable file. Geist Mono is
  * reserved for code and technical identifiers. All fonts are self-hosted by
  * next/font and exposed through CSS variables on <html>.
  */
@@ -30,12 +30,10 @@ const inter = Inter({
   weight: ['400', '500', '600', '700'],
 });
 
-const newsreader = Newsreader({
+const besley = Besley({
   subsets: ['latin'],
-  variable: '--font-newsreader',
+  variable: '--font-besley',
   display: 'swap',
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
 });
 
 const geistMono = Geist_Mono({
@@ -102,12 +100,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * The mobile browser chrome uses the same warm ivory as the public site.
+ * The mobile browser chrome matches the white marketing header.
  */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#faf8f1',
+  themeColor: '#ffffff',
   colorScheme: 'light',
 };
 
@@ -120,7 +118,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${newsreader.variable}`}
+      className={`${inter.variable} ${geistMono.variable} ${besley.variable}`}
       suppressHydrationWarning
     >
       <head>

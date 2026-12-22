@@ -1,6 +1,8 @@
-import { Pill } from '@dentabill/ui';
 import type { Metadata } from 'next';
 import * as React from 'react';
+
+import { ClosingBand } from '../../../components/marketing/closing-band.js';
+import { PageHero } from '../../../components/marketing/page-hero.js';
 
 export const metadata: Metadata = {
   title: 'Security',
@@ -44,38 +46,33 @@ export default function SecurityPage(): React.ReactElement {
       <SubProcessors />
       <Disclosure />
       <ComplianceRoadmap />
-      <ClosingCta />
+      <ClosingBand
+        title="If you are a security reviewer, ask us anything."
+        contactLabel="Talk to security"
+      >
+        We will set up a call with whichever engineer wrote the part of the system you have
+        questions about. Architecture, threat model, audit log, deletion paths.
+      </ClosingBand>
     </main>
   );
 }
 
 function Header(): React.ReactElement {
   return (
-    <section className="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8">
-      <h1 className="font-display mb-6 text-balance text-[40px] font-normal leading-[1.08] tracking-[-0.02em] text-black sm:text-[52px]">
-        Patient data, handled with care.
-      </h1>
-      <p className="text-body-large text-gray-dark max-w-2xl">
+    <PageHero title="Patient data, handled with care.">
+      <p>
         This page is written for the billing lead doing the BAA conversation and for the security
         reviewer doing diligence. Both should walk away with enough information to make a decision.
       </p>
-    </section>
+    </PageHero>
   );
 }
 
 function HipaaStance(): React.ReactElement {
   return (
-    <section
-      aria-labelledby="hipaa-heading"
-      className="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8"
-    >
-      <h2
-        id="hipaa-heading"
-        className="font-display text-section-heading mb-8 text-balance font-medium text-black"
-      >
-        Patient names never reach our application logs.
-      </h2>
-      <div className="text-body text-gray-dark space-y-5">
+    <section aria-labelledby="hipaa-heading" className="page-container page-section split">
+      <h2 id="hipaa-heading">Patient names never reach our application logs.</h2>
+      <div className="reading">
         <p>
           The <code className="font-mono text-[0.95em] text-black">@dentabill/logger</code> package
           redacts patient names, dates of birth, member IDs, and Social Security numbers before any
@@ -104,36 +101,23 @@ function HipaaStance(): React.ReactElement {
 
 function Baa(): React.ReactElement {
   return (
-    <section aria-labelledby="baa-heading" className="bg-gray-light border-border-subtle border-t">
-      <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2
-          id="baa-heading"
-          className="font-display text-section-heading mb-8 text-balance font-medium text-black"
-        >
-          We sign a BAA with every customer.
-        </h2>
-        <div className="text-body text-gray-dark space-y-5">
-          <p>
-            DentaBill is a HIPAA Business Associate. We sign a BAA before any production data
-            touches our system. Our standard BAA is based on the OCR Sample Business Associate
-            Agreement and is available for legal review on request.
-          </p>
-          <p>
-            We do not gate features behind tier on the BAA. Starter, Professional, and Enterprise
-            customers all have the same BAA available. The Enterprise tier adds the option of mutual
-            NDA and a customer-redlined version.
-          </p>
-          <p>
-            To request a draft BAA, write to{' '}
-            <a
-              className="text-black underline underline-offset-2 hover:no-underline"
-              href="/contact"
-            >
-              our legal contact form
-            </a>
-            . We respond within one business day.
-          </p>
-        </div>
+    <section aria-labelledby="baa-heading" className="page-container page-section split">
+      <h2 id="baa-heading">We sign a BAA with every customer.</h2>
+      <div className="reading">
+        <p>
+          DentaBill is a HIPAA Business Associate. We sign a BAA before any production data touches
+          our system. Our standard BAA is based on the OCR Sample Business Associate Agreement and
+          is available for legal review on request.
+        </p>
+        <p>
+          We do not gate features behind tier on the BAA. Starter, Professional, and Enterprise
+          customers all have the same BAA available. The Enterprise tier adds the option of mutual
+          NDA and a customer-redlined version.
+        </p>
+        <p>
+          To request a draft BAA, write to <a href="/contact">our legal contact form</a>. We respond
+          within one business day.
+        </p>
       </div>
     </section>
   );
@@ -159,63 +143,48 @@ const SUB_PROCESSORS: readonly SubProcessor[] = [
 
 function SubProcessors(): React.ReactElement {
   return (
-    <section
-      aria-labelledby="subprocessors-heading"
-      className="border-border-subtle border-t bg-white"
-    >
-      <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2
-          id="subprocessors-heading"
-          className="font-display text-section-heading mb-4 max-w-2xl text-balance font-medium text-black"
-        >
-          The vendors we share data with, and what they do with it.
-        </h2>
-        <p className="text-body text-gray-dark mb-12 max-w-2xl">
-          We update this list at least 30 days before a new sub-processor begins handling production
-          data. Subscribe to{' '}
-          <a className="text-black underline underline-offset-2 hover:no-underline" href="/contact">
-            our contact form
-          </a>{' '}
-          to be notified.
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-border-light border-b">
-                <th
-                  scope="col"
-                  className="text-caption text-gray-warm py-3 pr-6 font-medium uppercase tracking-[0.14em]"
-                >
-                  Vendor
-                </th>
-                <th
-                  scope="col"
-                  className="text-caption text-gray-warm py-3 pr-6 font-medium uppercase tracking-[0.14em]"
-                >
-                  Purpose
-                </th>
-                <th
-                  scope="col"
-                  className="text-caption text-gray-warm py-3 font-medium uppercase tracking-[0.14em]"
-                >
-                  Region
-                </th>
+    <section aria-labelledby="subprocessors-heading" className="page-container page-section">
+      <h2 id="subprocessors-heading" className="mb-4 max-w-2xl">
+        The vendors we share data with, and what they do with it.
+      </h2>
+      <p className="reading mb-10">
+        We update this list at least 30 days before a new sub-processor begins handling production
+        data. Subscribe to <a href="/contact">our contact form</a> to be notified.
+      </p>
+      <div
+        className="overflow-x-auto"
+        role="region"
+        aria-label="Sub-processors"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users must be able to scroll it (WCAG 2.1.1)
+        tabIndex={0}
+      >
+        <table className="w-full text-left">
+          <thead>
+            <tr className="border-brand border-b-2">
+              <th scope="col" className="text-caption text-gray-dark py-3 pr-6 font-medium">
+                Vendor
+              </th>
+              <th scope="col" className="text-caption text-gray-dark py-3 pr-6 font-medium">
+                Purpose
+              </th>
+              <th scope="col" className="text-caption text-gray-dark py-3 font-medium">
+                Region
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {SUB_PROCESSORS.map((p) => (
+              <tr
+                key={p.name}
+                className="border-border-subtle border-b align-baseline last:border-0"
+              >
+                <td className="text-body py-4 pr-6 font-medium text-black">{p.name}</td>
+                <td className="text-body text-gray-dark py-4 pr-6">{p.purpose}</td>
+                <td className="text-body text-gray-dark whitespace-nowrap py-4">{p.region}</td>
               </tr>
-            </thead>
-            <tbody>
-              {SUB_PROCESSORS.map((p) => (
-                <tr
-                  key={p.name}
-                  className="border-border-subtle border-b align-baseline last:border-0"
-                >
-                  <td className="text-body py-4 pr-6 font-medium text-black">{p.name}</td>
-                  <td className="text-body text-gray-dark py-4 pr-6">{p.purpose}</td>
-                  <td className="text-body text-gray-dark whitespace-nowrap py-4">{p.region}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );
@@ -223,41 +192,24 @@ function SubProcessors(): React.ReactElement {
 
 function Disclosure(): React.ReactElement {
   return (
-    <section
-      aria-labelledby="disclosure-heading"
-      className="bg-gray-light border-border-subtle border-t"
-    >
-      <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2
-          id="disclosure-heading"
-          className="font-display text-section-heading mb-8 text-balance font-medium text-black"
-        >
-          Found something? Tell us first, in writing.
-        </h2>
-        <div className="text-body text-gray-dark space-y-5">
-          <p>
-            Send security findings to{' '}
-            <a
-              className="text-black underline underline-offset-2 hover:no-underline"
-              href="/contact"
-            >
-              our contact form
-            </a>
-            . We acknowledge within one business day and aim to resolve high-severity findings
-            within seven days.
-          </p>
-          <p>
-            We do not run a public bug bounty yet. We do credit researchers in our release notes
-            (with permission) and respect responsible disclosure. We will not pursue legal action
-            against good-faith researchers operating within the scope below.
-          </p>
-          <p className="text-body-small">
-            <strong className="text-black">In scope:</strong> dentabill.example, the application at
-            app.dentabill.example, and the API at api.dentabill.example.{' '}
-            <strong className="text-black">Out of scope:</strong> social engineering, denial of
-            service, or any test that touches a customer&apos;s real PHI.
-          </p>
-        </div>
+    <section aria-labelledby="disclosure-heading" className="page-container page-section split">
+      <h2 id="disclosure-heading">Found something? Tell us first, in writing.</h2>
+      <div className="reading">
+        <p>
+          Send security findings to <a href="/contact">our contact form</a>. We acknowledge within
+          one business day and aim to resolve high-severity findings within seven days.
+        </p>
+        <p>
+          We do not run a public bug bounty yet. We do credit researchers in our release notes (with
+          permission) and respect responsible disclosure. We will not pursue legal action against
+          good-faith researchers operating within the scope below.
+        </p>
+        <p className="text-body-standard">
+          <strong className="text-black">In scope:</strong> dentabill.example, the application at
+          app.dentabill.example, and the API at api.dentabill.example.{' '}
+          <strong className="text-black">Out of scope:</strong> social engineering, denial of
+          service, or any test that touches a customer&apos;s real PHI.
+        </p>
       </div>
     </section>
   );
@@ -265,52 +217,18 @@ function Disclosure(): React.ReactElement {
 
 function ComplianceRoadmap(): React.ReactElement {
   return (
-    <section
-      aria-labelledby="compliance-heading"
-      className="border-border-subtle border-t bg-white"
-    >
-      <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2
-          id="compliance-heading"
-          className="font-display text-section-heading mb-8 text-balance font-medium text-black"
-        >
-          Where we are on SOC 2 and the public status page.
-        </h2>
-        <div className="text-body text-gray-dark space-y-5">
-          <p>
-            SOC 2 Type II is in progress with an external auditor. We expect a Type I letter in the
-            next quarter and a Type II report after a 6-month observation window. We are happy to
-            share our control narrative under NDA in the interim.
-          </p>
-          <p>
-            A public status page lands with the production deployment in Phase 5. Until then,
-            incident communication runs through the email address in your BAA contact block.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ClosingCta(): React.ReactElement {
-  return (
-    <section aria-label="Get in touch" className="bg-warm-stone/40 border-border-subtle border-t">
-      <div className="mx-auto flex max-w-3xl flex-col items-start gap-6 px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2 className="font-display text-section-heading text-balance font-medium text-black">
-          If you are a security reviewer, ask us anything.
-        </h2>
-        <p className="text-body text-gray-dark max-w-xl">
-          We will set up a call with whichever engineer wrote the part of the system you have
-          questions about. Architecture, threat model, audit log, deletion paths.
+    <section aria-labelledby="compliance-heading" className="page-container page-section split">
+      <h2 id="compliance-heading">Where we are on SOC 2 and the public status page.</h2>
+      <div className="reading">
+        <p>
+          SOC 2 Type II is in progress with an external auditor. We expect a Type I letter in the
+          next quarter and a Type II report after a 6-month observation window. We are happy to
+          share our control narrative under NDA in the interim.
         </p>
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Pill href="/contact" variant="black" withArrow>
-            Talk to security
-          </Pill>
-          <Pill href="/sign-up" variant="whiteShadow">
-            Get started free
-          </Pill>
-        </div>
+        <p>
+          A public status page lands with the production deployment in Phase 5. Until then, incident
+          communication runs through the email address in your BAA contact block.
+        </p>
       </div>
     </section>
   );

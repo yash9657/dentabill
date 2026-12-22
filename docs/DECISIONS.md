@@ -2371,3 +2371,20 @@ with kinetic type, zoom-to-action camera moves and sound design, readable with t
 5. ADR-086's `docs/demo-film/{script,edit,production}.json` described the old film and are
    removed; `docs/demo-film/README.md` documents the new one. Remotion's free license covers
    companies of up to three people.
+
+## ADR-088 — Phone-directory identity: yellow, ink and Besley
+
+**Date:** 2026-12-22. **Status:** accepted. Supersedes the pine, sage and ivory palette and the
+Newsreader display face, and ADR-087's film colours (its story, audio and timing stay).
+
+The owner asked for a full landing-page revamp and a different colour scheme across the site,
+because the green-and-cream look was too close to getmargent.com.
+
+1. Yellow `#ffc81f` (new `highlight` token), ink `#1b1a17` and white replace pine, sage and ivory.
+   Token names stay, so the dashboard and Clerk screens change with them. Links are ink and must
+   be underlined. Success, warning and danger keep their meanings in retuned shades.
+2. Besley, an OFL Clarendon slab, replaces Newsreader. Inter and Geist Mono stay.
+3. The home page is rebuilt around time on hold: “We’ll hold.”, a clock counting since the page
+   opened, one example call drawn to scale, and a sample phone-message slip. Inner pages share
+   `PageHero` and `ClosingBand`. Product, legal and security claims are unchanged.
+4. The film, poster, transcript page, logos and app icons were re-rendered in the new palette.

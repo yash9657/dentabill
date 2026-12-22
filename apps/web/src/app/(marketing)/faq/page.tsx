@@ -1,7 +1,9 @@
-import { Pill } from '@dentabill/ui';
 import { ChevronDown } from 'lucide-react';
 import type { Metadata } from 'next';
 import * as React from 'react';
+
+import { ClosingBand } from '../../../components/marketing/closing-band.js';
+import { PageHero } from '../../../components/marketing/page-hero.js';
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -30,32 +32,25 @@ export default function FaqPage(): React.ReactElement {
   return (
     <main id="main-content">
       <Header />
-      {FAQ_CATEGORIES.map((cat, idx) => (
-        <Category key={cat.id} category={cat} surface={idx % 2 === 0 ? 'light' : 'white'} />
+      {FAQ_CATEGORIES.map((cat) => (
+        <Category key={cat.id} category={cat} />
       ))}
-      <ClosingCta />
+      <ClosingBand title="Still have a question?" contactLabel="Ask us anything">
+        Send the question to us directly. We will write back today, with the engineer who would be
+        on the call rather than a sales script.
+      </ClosingBand>
     </main>
   );
 }
 
 function Header(): React.ReactElement {
   return (
-    <section className="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8">
-      <h1 className="font-display text-hero mb-6 text-balance font-normal text-black">
-        Questions we hear most from billing leads.
-      </h1>
-      <p className="text-body-large text-gray-dark max-w-2xl">
-        If your question is not here, write to{' '}
-        <a href="/contact" className="text-black underline underline-offset-2 hover:no-underline">
-          our team
-        </a>{' '}
-        and we will reply today. For pricing-specific questions, see the inline FAQ on the{' '}
-        <a href="/pricing" className="text-black underline underline-offset-2 hover:no-underline">
-          pricing page
-        </a>
-        .
+    <PageHero title="Questions we hear most from billing leads.">
+      <p>
+        If your question is not here, write to <a href="/contact">our team</a> and we will reply
+        today. For how DentaBill stays free, see the <a href="/pricing">pricing page</a>.
       </p>
-    </section>
+    </PageHero>
   );
 }
 
@@ -67,14 +62,12 @@ interface QA {
 interface FaqCategory {
   readonly id: string;
   readonly heading: string;
-  readonly eyebrow: string;
   readonly items: readonly QA[];
 }
 
 const FAQ_CATEGORIES: readonly FaqCategory[] = [
   {
     id: 'setup',
-    eyebrow: 'Setup',
     heading: 'Getting DentaBill running in your practice.',
     items: [
       {
@@ -93,7 +86,6 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
   },
   {
     id: 'pricing',
-    eyebrow: 'Pricing',
     heading: 'Cost and value.',
     items: [
       {
@@ -119,7 +111,6 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
   },
   {
     id: 'hipaa',
-    eyebrow: 'HIPAA & security',
     heading: 'How patient data is handled.',
     items: [
       {
@@ -144,7 +135,6 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
   },
   {
     id: 'payers',
-    eyebrow: 'Payer coverage',
     heading: 'Which insurance companies the agent can call.',
     items: [
       {
@@ -163,7 +153,6 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
   },
   {
     id: 'integrations',
-    eyebrow: 'Integrations',
     heading: 'How DentaBill plays with the rest of your stack.',
     items: [
       {
@@ -180,70 +169,34 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
 
 interface CategoryProps {
   readonly category: FaqCategory;
-  readonly surface: 'light' | 'white';
 }
 
-function Category({ category, surface }: CategoryProps): React.ReactElement {
-  const surfaceClass =
-    surface === 'light'
-      ? 'bg-gray-light border-t border-border-subtle'
-      : 'border-t border-border-subtle bg-white';
+function Category({ category }: CategoryProps): React.ReactElement {
   return (
-    <section aria-labelledby={`${category.id}-heading`} className={surfaceClass}>
-      <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <p className="text-caption text-gray-warm mb-3 uppercase tracking-[0.14em]">
-          {category.eyebrow}
-        </p>
-        <h2
-          id={`${category.id}-heading`}
-          className="font-display text-section-heading mb-12 max-w-2xl text-balance font-medium text-black"
-        >
-          {category.heading}
-        </h2>
-
-        <ul className="divide-border-subtle border-border-subtle divide-y border-y">
-          {category.items.map((qa) => (
-            <li key={qa.q}>
-              <details className="group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                  <span className="font-body text-body font-medium text-black">{qa.q}</span>
-                  <ChevronDown
-                    aria-hidden
-                    className="text-gray-warm mt-0.5 h-5 w-5 flex-none transition-transform group-open:rotate-180"
-                  />
-                </summary>
-                <div className="text-body text-gray-dark prose-style space-y-3 pb-6 pr-9 [&_a]:text-black [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:no-underline">
-                  {typeof qa.a === 'string' ? <p>{qa.a}</p> : qa.a}
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function ClosingCta(): React.ReactElement {
-  return (
-    <section aria-label="Get in touch" className="bg-warm-stone/40 border-border-subtle border-t">
-      <div className="mx-auto flex max-w-3xl flex-col items-start gap-6 px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-        <h2 className="font-display text-section-heading text-balance font-medium text-black">
-          Still have a question?
-        </h2>
-        <p className="text-body text-gray-dark max-w-xl">
-          Send the question to us directly. We will write back today, with the engineer who would be
-          on the call rather than a sales script.
-        </p>
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Pill href="/contact" variant="black" withArrow>
-            Ask us anything
-          </Pill>
-          <Pill href="/sign-up" variant="whiteShadow">
-            Get started free
-          </Pill>
-        </div>
-      </div>
+    <section
+      id={category.id}
+      aria-labelledby={`${category.id}-heading`}
+      className="page-container page-section split"
+    >
+      <h2 id={`${category.id}-heading`}>{category.heading}</h2>
+      <ul className="faq-list">
+        {category.items.map((qa) => (
+          <li key={qa.q}>
+            <details className="group">
+              <summary>
+                <span>{qa.q}</span>
+                <ChevronDown
+                  aria-hidden
+                  className="h-5 w-5 flex-none transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <div className="reading">
+                <p>{qa.a}</p>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

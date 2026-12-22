@@ -207,7 +207,7 @@ function Dissolve({
 
 export function Film(): React.ReactElement {
   return (
-    <AbsoluteFill style={{ background: '#faf8f1' }}>
+    <AbsoluteFill style={{ background: '#ffffff' }}>
       <Fonts />
       <Scene from={T.hook} to={T.logo} fadeIn={false}>
         <HookScene />

@@ -4,9 +4,8 @@ import * as React from 'react';
 import { Wordmark } from './wordmark.js';
 
 /**
- * Marketing footer. Multi-column links + newsletter signup + copyright
- * row. Achromatic per ADR-013 — uses `text-gray-dark` for body links
- * and `text-gray-warm` for the colophon line at the bottom.
+ * Marketing footer. Multi-column links and a copyright row on the ink
+ * surface; `.marketing-footer` in globals.css sets the light text.
  *
  * The link map below is the canonical source for the footer columns;
  * adding a marketing page in P2-T19 → T26 means adding a row here at
@@ -52,13 +51,13 @@ export function MarketingFooter(): React.ReactElement {
   const year = new Date().getFullYear();
 
   return (
-    <footer role="contentinfo" className="marketing-footer border-border-light border-t">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.5fr_2fr_1fr] lg:gap-16 lg:px-8">
+    <footer role="contentinfo" className="marketing-footer">
+      <div className="page-container grid gap-12 py-16 lg:grid-cols-[1.5fr_2fr_1fr] lg:gap-16">
         <div className="space-y-4">
           <Link href="/" aria-label="DentaBill home" className="rounded-sm">
-            <Wordmark size="lg" />
+            <Wordmark size="lg" className="text-highlight" />
           </Link>
-          <p className="text-caption text-gray-dark max-w-sm text-balance">
+          <p className="text-caption max-w-sm text-balance">
             AI voice agents that call dental insurance payers, navigate IVRs, and return structured
             claim status to your billing team.
           </p>
@@ -67,11 +66,11 @@ export function MarketingFooter(): React.ReactElement {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
           {FOOTER_COLUMNS.map(({ heading, links }) => (
             <div key={heading}>
-              <h2 className="text-caption mb-4 font-medium text-black">{heading}</h2>
+              <h2 className="text-caption mb-4 font-semibold">{heading}</h2>
               <ul className="space-y-2">
                 {links.map(({ href, label }) => (
                   <li key={`${heading}-${href}-${label}`}>
-                    <Link href={href} className="text-caption text-gray-dark hover:text-black">
+                    <Link href={href} className="text-caption">
                       {label}
                     </Link>
                   </li>
@@ -82,15 +81,15 @@ export function MarketingFooter(): React.ReactElement {
         </nav>
 
         <div>
-          <h2 className="text-caption mb-4 font-medium text-black">Questions?</h2>
-          <Link href="/contact" className="text-link">
-            Talk to our team →
+          <h2 className="text-caption mb-4 font-semibold">Questions?</h2>
+          <Link href="/contact" className="text-caption font-medium underline">
+            Talk to our team
           </Link>
         </div>
       </div>
 
-      <div className="border-border-subtle border-t">
-        <div className="text-caption text-gray-warm mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-t border-white/25">
+        <div className="text-caption page-container flex flex-col items-start gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} DentaBill. All rights reserved.</p>
           <p>HIPAA-aware by design. BAA available on request.</p>
         </div>

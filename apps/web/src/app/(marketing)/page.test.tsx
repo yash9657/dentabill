@@ -6,9 +6,7 @@ import HomePage from './page.js';
 describe('HomePage', () => {
   it('explains the product and exposes the main calls to action', () => {
     render(<HomePage />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Your front deskisn’t a call center.',
-    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('We’ll hold.');
     for (const link of screen.getAllByRole('link', { name: 'Get started free' }))
       expect(link).toHaveAttribute('href', '/sign-up');
     expect(screen.getByRole('link', { name: 'Book a demo' })).toHaveAttribute('href', '/contact');

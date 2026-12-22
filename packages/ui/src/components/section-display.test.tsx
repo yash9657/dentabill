@@ -10,12 +10,12 @@ describe('<SectionDisplay />', () => {
     expect(h.tagName).toBe('H2');
   });
 
-  it('applies the section-heading typography role + light weight', () => {
+  it('applies the section-heading typography role + semibold weight', () => {
     render(<SectionDisplay>Section</SectionDisplay>);
     const h = screen.getByRole('heading', { name: 'Section' });
     expect(h.className).toContain('text-section-heading');
     expect(h.className).toContain('font-display');
-    expect(h.className).toContain('font-medium');
+    expect(h.className).toContain('font-semibold');
   });
 
   it('supports `asChild` to render a different heading level', () => {

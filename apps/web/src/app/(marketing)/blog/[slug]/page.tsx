@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import * as React from 'react';
 
+import { PageHero } from '../../../../components/marketing/page-hero.js';
 import { getAllPosts, getPostBySlug } from '../../../../lib/blog.js';
 
 interface SlugParams {
@@ -49,18 +50,19 @@ export default async function BlogPostPage({
 
   return (
     <main id="main-content">
-      <article className="mx-auto max-w-3xl px-4 pb-32 pt-24 sm:px-6 sm:pt-32 lg:px-8">
-        <p className="text-caption text-gray-warm mb-4 uppercase tracking-[0.14em]">
-          {post.publishedAt} · {String(post.minutesToRead)} min
-        </p>
-        <h1 className="font-display mb-8 text-balance text-[40px] font-normal leading-[1.08] tracking-[-0.02em] text-black sm:text-[48px]">
-          {post.title}
-        </h1>
-        <p className="text-body-large text-gray-dark mb-12 max-w-2xl">{post.summary}</p>
-        <p className="text-body text-gray-dark">
-          MDX runtime is wired alongside the first post. Until then this page is the title block
-          only.
-        </p>
+      <article>
+        <PageHero title={post.title}>
+          <p>{post.summary}</p>
+          <p className="text-caption">
+            {post.publishedAt} · {String(post.minutesToRead)} min
+          </p>
+        </PageHero>
+        <div className="page-container page-section">
+          <p className="reading">
+            MDX runtime is wired alongside the first post. Until then this page is the title block
+            only.
+          </p>
+        </div>
       </article>
     </main>
   );
