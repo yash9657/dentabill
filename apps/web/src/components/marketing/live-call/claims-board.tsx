@@ -24,6 +24,7 @@ const ALL_DONE: number = CLAIMS.length;
 export function ClaimsBoard(): React.ReactElement {
   const listRef = React.useRef<HTMLUListElement>(null);
   const started = React.useRef<number | null>(null);
+  const shown = React.useRef(ALL_DONE);
   const [done, setDone] = React.useState(ALL_DONE);
 
   const draw = (seconds: number): void => {
@@ -32,7 +33,11 @@ export function ClaimsBoard(): React.ReactElement {
     const still = prefersReducedMotion();
     started.current ??= seconds;
     const elapsed = still ? ROUND_SECONDS : (seconds - started.current) % ROUND_SECONDS;
-    setDone(CLAIMS.filter(({ doneAt }) => elapsed > doneAt).length);
+    const finishedCount = CLAIMS.filter(({ doneAt }) => elapsed > doneAt).length;
+    if (finishedCount !== shown.current) {
+      shown.current = finishedCount;
+      setDone(finishedCount);
+    }
     list.querySelectorAll('canvas').forEach((canvas, index) => {
       const finished = elapsed > (CLAIMS[index]?.doneAt ?? 0);
       drawBars(canvas, 34, finished ? 'rgba(255,255,255,0.6)' : '#1f5eff', (bar) =>

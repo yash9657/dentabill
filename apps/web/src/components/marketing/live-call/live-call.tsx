@@ -42,6 +42,7 @@ export interface LiveCallProps {
 }
 
 interface Scene {
+  cue: number;
   time: number;
   progress: number;
   pointer: [number, number];
@@ -65,6 +66,7 @@ export function LiveCall({ title, lede, actions }: LiveCallProps): React.ReactEl
   const audioRef = React.useRef<HTMLAudioElement>(null);
   const stopRef = React.useRef<HTMLButtonElement>(null);
   const scene = React.useRef<Scene>({
+    cue: 0,
     time: CUES[0]?.at ?? 0,
     progress: 0,
     pointer: [0.5, 0.5],
@@ -140,7 +142,12 @@ export function LiveCall({ title, lede, actions }: LiveCallProps): React.ReactEl
       state.time = timeForProgress(target) ?? (state.time + delta) % (CALL_LENGTH + 2);
     const { time } = state;
 
-    setCue(cueIndexAt(time));
+    // An update on every frame would keep interrupting the router's page transitions.
+    const nextCue = cueIndexAt(time);
+    if (nextCue !== state.cue) {
+      state.cue = nextCue;
+      setCue(nextCue);
+    }
     if (clockRef.current) clockRef.current.textContent = callClock(time);
 
     state.pointer = [
