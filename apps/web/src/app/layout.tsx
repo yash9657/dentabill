@@ -2,6 +2,7 @@ import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { headers } from 'next/headers';
 import * as React from 'react';
 
 import { Providers } from '../components/providers.js';
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     template: '%s · DentaBill',
   },
   description:
-    'DentaBill calls dental insurance payers, navigates IVRs, and returns structured claim status to your billing team — so your front desk stops waiting on hold.',
+    'An AI voice agent built to call dental insurance payers, work the phone menu and bring claim status back to your billing team. Try it today with simulated calls.',
   applicationName: 'DentaBill',
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
   authors: [{ name: 'DentaBill' }],
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     siteName: 'DentaBill',
     title: 'DentaBill — AI voice agent for dental insurance billing',
     description:
-      'Calls payers, navigates IVRs, returns structured claim status. Your front desk stops waiting on hold.',
+      'Built to call payers, work the phone menu and bring back claim status. Try it today with simulated calls.',
     url: siteUrl,
     locale: 'en_US',
   },
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DentaBill — AI voice agent for dental insurance billing',
     description:
-      'Calls payers, navigates IVRs, returns structured claim status. Your front desk stops waiting on hold.',
+      'Built to call payers, work the phone menu and bring back claim status. Try it today with simulated calls.',
   },
   robots: {
     index: true,
@@ -103,6 +104,7 @@ export default async function RootLayout({
   readonly children: React.ReactNode;
 }): Promise<React.ReactElement> {
   const requestId = await getServerRequestId();
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
@@ -127,7 +129,7 @@ export default async function RootLayout({
        */}
       <body className="bg-white text-black antialiased" suppressHydrationWarning>
         <WebVitalsReporter />
-        <Providers>{children}</Providers>
+        <Providers nonce={nonce}>{children}</Providers>
       </body>
     </html>
   );

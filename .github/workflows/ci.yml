@@ -279,6 +279,11 @@ jobs:
       - name: Run Playwright tests (chromium only on CI)
         run: pnpm --filter @dentabill/web exec playwright test --project=chromium
 
+      # Builds again with made-up Clerk keys: the CSP is only enforced in production.
+      - name: Check sign-in under the enforced CSP
+        if: always()
+        run: pnpm --filter @dentabill/web run e2e:csp
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
