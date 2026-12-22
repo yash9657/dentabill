@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DentaBill silk direction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#2a1220;--soft:#765a68;--coral:#f0473e;--blush:#fff1ef}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,92px)}
+h2{font-size:clamp(34px,4.6vw,64px)}
+nav{position:fixed;z-index:5;top:16px;left:50%;translate:-50%;width:min(1180px,100% - 32px);display:flex;align-items:center;gap:28px;padding:10px 10px 10px 22px;border-radius:99px;background:#ffffffc9;backdrop-filter:blur(18px);box-shadow:0 1px 0 #fff inset,0 10px 40px -16px #6b1c2c40;font-size:15px}
+nav b{font-weight:600;font-size:18px;letter-spacing:-.03em;margin-right:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 16px Onest,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#4a2238}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.play{background:#fff;color:var(--ink);box-shadow:0 8px 30px -10px #6b1c2c55}
+.btn.play::before{content:'';width:26px;height:26px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10 8l8 5-8 5z' fill='white'/%3E%3C/svg%3E")}
+.btn.play[aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M9 9h8v8H9z' fill='white'/%3E%3C/svg%3E")}
+nav .btn{min-height:42px;font-size:15px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(120px,17vh,170px) 0 40px}
+.hero h1{max-width:10.5em}
+.foot{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}
+.foot p{max-width:27em;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sub{min-height:3.1em;margin-bottom:14px;max-width:30em;font-size:15px;color:var(--soft)}
+.sub b{color:var(--ink);font-weight:600}
+.story{height:520vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:clip}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(110px,17vh,160px) 0 clamp(40px,8vh,80px);opacity:0;will-change:opacity,transform}
+.step p{max-width:25em;font-size:19px;color:var(--soft)}
+.step .big{font-size:clamp(88px,14vw,210px);letter-spacing:-.065em;line-height:.8;font-weight:500;color:var(--ink)}
+.keys{display:flex;gap:12px}
+.keys i{font-style:normal;display:grid;place-items:center;width:clamp(64px,8vw,104px);aspect-ratio:1;border-radius:50%;background:#fffc;backdrop-filter:blur(14px);font-size:clamp(26px,3.4vw,46px);box-shadow:0 14px 40px -14px #6b1c2c50}
+.answer{align-self:flex-end;width:min(500px,100%);padding:clamp(24px,3vw,38px);border-radius:28px;background:#ffffffeb;backdrop-filter:blur(20px);box-shadow:0 40px 90px -40px #6b1c2c80}
+.answer h3{font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.03em;margin:6px 0 22px}
+.answer dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.fine{font-size:14px!important;color:var(--soft)}
+.works{background:#fff;padding:clamp(80px,12vw,170px) 0;position:relative}
+.works h2{max-width:13em}
+.names{display:flex;flex-wrap:wrap;gap:.1em .55em;margin-top:44px;font-size:clamp(30px,5.2vw,74px);letter-spacing:-.045em;line-height:1.12;font-weight:500;color:#a57f86}
+.names span{transition:color .35s}.names span:hover,.names span.on{color:var(--coral)}
+.end{background:#d5332b;color:#fff;border-radius:44px 44px 0 0;padding:clamp(90px,13vw,190px) 0 40px;position:relative}
+.end h2{font-size:clamp(46px,8.6vw,128px);max-width:8em;margin-bottom:38px}
+.end .btn:first-child{background:#fff;color:var(--ink)}
+.end small{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(70px,10vw,140px);font-size:15px}
+@media(max-width:700px){nav a:not(.btn){display:none}.answer{align-self:stretch}.step p{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav aria-label="Primary"><b><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path fill="#f0473e" d="M5 5h14c8.84 0 16 6.72 16 15S27.84 35 19 35H5V17h13a3 3 0 0 1 0 6h-6v5h7c4.97 0 9-3.58 9-8s-4.03-8-9-8H5Z"/></svg>DentaBill</b><a href="#story">How it works</a><a href="#works">Coverage</a><a class="btn" href="#end">Get started free</a></nav>
+<main>
+<section class="hero wrap">
+  <h1>Insurance calls, made for you.</h1>
+  <div class="foot">
+    <p>DentaBill phones dental insurers about your open claims, waits on hold, talks to the representative and brings back the next step.</p>
+    <div><p class="sub" id="line" aria-live="off"></p><div class="row"><a class="btn" href="#end">Get started free</a><button class="btn play" data-play aria-pressed="false"><span>Hear it make a call</span></button></div></div>
+  </div>
+</section>
+<section class="story" id="story"><div class="pin">
+  <div class="step"><div class="wrap"><h2>It works through the phone menu.</h2></div><div class="wrap foot"><div class="keys" aria-hidden="true"><i>2</i><i>1</i><i>#</i></div><p>Provider services, then claim status, then your NPI. DentaBill listens and presses the right keys.</p></div></div>
+  <div class="step"><div class="wrap"><h2>Then it waits, so nobody at your desk has to.</h2></div><div class="wrap foot"><div class="big" id="hold">0:00</div><p>Eighteen minutes of hold music in this example call.</p></div></div>
+  <div class="step"><div class="wrap"><h2>A person picks up. It asks about your claim.</h2></div><div class="wrap foot"><p style="color:var(--ink);font-size:clamp(22px,2.7vw,36px);line-height:1.25;letter-spacing:-.02em;max-width:22em">“Hi Marcus! I’m checking a claim for DEMO1042, date of service September 18.”</p></div></div>
+  <div class="step"><div class="wrap"><h2>You read the answer.</h2></div><div class="wrap" style="display:flex;flex-direction:column"><div class="answer"><span class="fine">Next step</span><h3>Follow up in 10 business days</h3><dl><div><dt>Status</dt><dd>Pending review</dd></div><div><dt>Reference</dt><dd>SIM-2026-1042</dd></div><div><dt>Payer</dt><dd>Delta Dental</dd></div><div><dt>On hold</dt><dd>18 minutes</dd></div></dl></div></div></div>
+</div></section>
+<section class="works" id="works"><div class="wrap"><h2>It already knows who to call and what to read.</h2><div class="names"><span>Delta Dental PPO</span><span>Cigna Dental</span><span>MetLife Dental</span><span>Dentrix</span><span>Eaglesoft</span><span>Open Dental</span></div><p class="fine" style="margin-top:36px">Claim-status calls to three payers. CSV exports from three practice systems.</p></div></section>
+<section class="end" id="end"><div class="wrap"><h2>Give your team the day back.</h2><div class="row"><a class="btn" href="#end">Get started free</a><a class="btn" href="#end">Book a demo</a></div><small><span>Free for practices</span><span>No credit card</span><span>BAA available on request</span><span>The call and claim shown here are synthetic.</span></small></div></section>
+</main>
+<script src="core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const steps=[...document.querySelectorAll('.step')],story=$('#story'),names=[...document.querySelectorAll('.names span')];
+let gl=null;
+try{
+  const r=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,60);cam.position.z=13;
+  const heard=new Uint8Array(64*4),tex=new THREE.DataTexture(heard,64,1);tex.magFilter=tex.minFilter=THREE.LinearFilter;
+  const u={t:{value:0},m:{value:0},heard:{value:tex},px:{value:new THREE.Vector2()},wide:{value:1}};
+  const mat=new THREE.ShaderMaterial({uniforms:u,transparent:true,side:THREE.DoubleSide,depthWrite:false,extensions:{derivatives:true},
+  vertexShader:`uniform float t,m,wide;uniform sampler2D heard;uniform vec2 px;varying vec2 v;varying vec3 p;
+  vec3 h(vec3 a){return fract(sin(vec3(dot(a,vec3(127.1,311.7,74.7)),dot(a,vec3(269.5,183.3,246.1)),dot(a,vec3(113.5,271.9,124.6))))*43758.5)*2.-1.;}
+  float n(vec3 a){vec3 i=floor(a),f=fract(a),w=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(mix(dot(h(i),f),dot(h(i+vec3(1,0,0)),f-vec3(1,0,0)),w.x),mix(dot(h(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(h(i+vec3(1,1,0)),f-vec3(1,1,0)),w.x),w.y),mix(mix(dot(h(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(h(i+vec3(1,0,1)),f-vec3(1,0,1)),w.x),mix(dot(h(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(h(i+vec3(1,1,1)),f-vec3(1,1,1)),w.x),w.y),w.z);}
+  void main(){v=uv;float x=position.x,s=uv.y-.5;float l=texture2D(heard,vec2(1.-abs(uv.x-.5)*1.7,.5)).r;
+  float k=n(vec3(x*.22,s*.8,t*.1)),q=n(vec3(x*.3+4.,s*1.5+2.,t*.13));
+  vec3 storm=vec3(x,s*cos(x*.28+t*.12+k*2.4)*3.8+k*2.5+sin(x*.42+t*.2)*.6-.3,s*sin(x*.28+t*.12+k*2.4)*4.+q*1.7);
+  storm.y+=s*l*1.2;
+  vec3 menu=vec3(x,s*1.9+floor(sin(x*.9-t*.5)*2.+.5)*.34*smoothstep(-.5,.5,sin(x*.45)),q*.5);
+  vec3 hold=vec3(x,s*.42+sin(x*1.1-t*1.4)*.09-.25,sin(x*.7+t)*.25);
+  vec3 voice=vec3(x,s*(.25+4.6*l*(.55+.45*sin(x*3.1+t*2.))*exp(-x*x*.018))-.3,sin(s*5.+x)*.7*l);
+  vec3 done=vec3(x,s*.035-1.1,0.);
+  p=mix(storm,menu,smoothstep(.1,1.,m));p=mix(p,hold,smoothstep(1.1,2.,m));p=mix(p,voice,smoothstep(2.1,2.9,m));p=mix(p,done,smoothstep(3.1,4.,m));
+  float d=length(p.xy-px*vec2(wide,3.6));p.z+=exp(-d*d*.35)*1.1;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:`uniform float t,m;varying vec2 v;varying vec3 p;
+  void main(){vec3 N=normalize(cross(dFdx(p),dFdy(p)));if(N.z<0.)N=-N;
+  float d=clamp(dot(N,normalize(vec3(-.35,.75,.6))),0.,1.),s=pow(clamp(dot(N,normalize(vec3(.25,.45,1.))),0.,1.),26.);
+  float a=v.x+.22*sin(v.y*4.+t*.15)+N.x*.35;
+  vec3 c=mix(vec3(1.,.72,.55),vec3(.96,.27,.25),smoothstep(.05,.45,a));c=mix(c,vec3(.98,.5,.62),smoothstep(.42,.72,a));c=mix(c,vec3(1.,.82,.74),smoothstep(.72,1.05,a));
+  c*=.72+.42*d;c+=s*.42;
+  float f=v.y*110.,w=fwidth(f);float line=1.-smoothstep(0.,1.2,abs(fract(f)-.5)/max(w,.001)*.9);
+  c=mix(c,vec3(1.),line*.3*(1.-smoothstep(.4,.9,w)));
+  float edge=smoothstep(0.,.05,v.y)*smoothstep(1.,.95,v.y);
+  gl_FragColor=vec4(c,mix(edge,1.,step(3.,m))*.94);}`});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(26,1,420,90),mat);scene.add(mesh);
+  const size=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.position.z=cam.aspect<.8?17:13;cam.updateProjectionMatrix();u.wide.value=3.7*cam.aspect;};size();addEventListener('resize',size);
+  const aim=new THREE.Vector2(0,-9);if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>aim.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));
+  let m=0,soft=0;
+  gl=(now,dt,stage)=>{m=still?stage:mix(m,stage,1-Math.pow(.004,dt));const L=level(call.t);soft=mix(soft,L,1-Math.pow(L>soft?1e-7:.004,dt));
+    heard.copyWithin(4,0,63*4);heard[0]=heard[1]=heard[2]=soft*255;heard[3]=255;tex.needsUpdate=true;
+    mesh.position.y=cam.aspect<.8?mix(1.7,.2,clamp(m)):0;u.t.value=still?12:now;u.m.value=m;u.px.value.lerp(aim,.06);r.render(scene,cam);};
+}catch{$('#gl').style.background='linear-gradient(115deg,#fff 20%,#ffd1c4 45%,#f0473e 60%,#ffc0cb 75%,#fff)';}
+let shown=-2;
+loop((now,dt)=>{
+  const top=story.getBoundingClientRect().top,p=progress(story),enter=clamp(1-top/innerHeight);
+  const stage=enter<1?enter:1+p*3.6;
+  if(top<innerHeight&&story.getBoundingClientRect().bottom>-innerHeight||top>0)gl?.(now,dt,clamp(stage,0,4));
+  steps.forEach((s,i)=>{const c=(i+.5)/4,d=(p-c)*4,o=i===3?ease(-.5,-.38,d):ease(-.5,-.38,d)*(1-ease(.38,.5,d));s.style.opacity=enter<.6?0:(i===0?1-ease(.38,.5,d):o);s.style.transform=`translateY(${clamp(-d,-1,1)*26}px)`;s.style.pointerEvents=o>.5?'auto':'none';});
+  if(!call.sound&&!still&&enter>.5&&top>-story.offsetHeight){const f=p*4;call.t=f<1?mix(1,14,f):f<2?mix(15.3,17.7,f-1):f<3?20.2+(now%5):35.5;}
+  const h=Math.floor(ease(.26,.47,p)*1080);$('#hold').textContent=`${Math.floor(h/60)}:${String(h%60).padStart(2,'0')}`;
+  names.forEach((n,i)=>n.classList.toggle('on',i===Math.floor(now/1.4)%6&&!still));
+  const c=cueAt(call.t);if(c!==shown){shown=c;const q=CUES[c],e=$('#line');e.textContent='';if(q){const b=document.createElement('b');b.textContent=NAMES[q.who]+'  ';e.append(b,q.text);}else e.textContent='Calling Delta Dental';}
+});
+}
+</script>
+</body>
+</html>

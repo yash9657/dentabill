@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DentaBill points direction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#060a1a;--ink:#eef4ff;--soft:#9fb0d4;--ice:#8fd0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(90vw 80vh at 78% 30%,#13265c 0,#0a1233 45%,var(--bg) 100%) fixed var(--bg);color:var(--ink);font:17px/1.55 'Host Grotesk',system-ui,sans-serif;overflow-x:clip;color-scheme:dark;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(44px,5.7vw,84px)}h2{font-size:clamp(34px,4.3vw,62px)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+nav{position:fixed;z-index:5;inset:0 0 auto;padding:18px 0;background:linear-gradient(#060a1ae0,#060a1a00)}
+nav .wrap{display:flex;align-items:center;gap:30px;font-size:15px}
+nav b{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 21px;border:0;border-radius:12px;background:var(--ink);color:#0a1233;font:600 16px 'Host Grotesk',sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s}
+.btn:hover{background:#fff;box-shadow:0 0 40px -4px #8fd0ff99}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.btn.play{background:#ffffff14;color:var(--ink);box-shadow:0 0 0 1px #ffffff2e inset;backdrop-filter:blur(12px)}
+.btn.play:hover{background:#ffffff24}
+.btn.play::before{content:'';border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--ice)}
+.btn.play[aria-pressed=true]::before{border:0;width:11px;height:11px;background:var(--ice)}
+nav .btn{min-height:42px;font-size:15px}
+.scene{height:560vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:clip}
+.step{position:absolute;inset:0;display:flex;align-items:center;opacity:0;will-change:opacity,transform}
+.step .in{max-width:540px}
+.step p{margin:24px 0 30px;color:var(--soft);font-size:19px;max-width:26em}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.say{position:absolute;bottom:clamp(24px,5vh,48px);left:0;right:0;font-size:15px;color:var(--soft)}
+.say .wrap{display:flex;gap:14px;align-items:center;min-height:48px}
+.say time{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;min-width:3.4em}
+.say b{color:var(--ink);font-weight:500}
+.time{font-size:clamp(72px,9vw,138px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-weight:500;margin-top:22px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:28px 0 0;font-size:17px}dt{color:var(--soft)}dd{margin:0;font-weight:500}
+nav.lit{background:#eef4ffe6;color:#0a1233;backdrop-filter:blur(14px)}nav.lit .btn{background:#0a1233;color:#fff}nav.lit svg path{fill:#1d49e8}
+.below{position:relative;background:#eef4ff;color:#0a1233;border-radius:36px 36px 0 0;padding:clamp(80px,11vw,160px) 0 44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(40px,7vw,110px);margin-top:56px}
+.two h3{font-weight:500;font-size:18px;color:#4a5b86;margin-bottom:16px}
+.two p{font-size:clamp(26px,3.2vw,44px);letter-spacing:-.03em;line-height:1.24;font-weight:500}
+.last{margin-top:clamp(90px,12vw,170px);padding:clamp(40px,6vw,84px);border-radius:28px;background:#1d49e8;color:#fff;overflow:clip;position:relative}
+.last h2{font-size:clamp(42px,6.6vw,96px);max-width:9em;margin-bottom:34px;position:relative}
+.last .row{position:relative}.last .btn+.btn{background:#ffffff24;color:#fff}
+.last::before{content:'';position:absolute;width:70%;aspect-ratio:1;right:-18%;top:-45%;border-radius:50%;background:radial-gradient(#8fd0ff,#8fd0ff00 68%)}
+small{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:15px;color:#4a5b86}
+@media(max-width:800px){nav a:not(.btn){display:none}.step{align-items:flex-end;padding-bottom:132px}.say .wrap{align-items:flex-start}#line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.step p{margin:14px 0 20px;font-size:17px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav aria-label="Primary"><div class="wrap"><b><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path fill="#8fd0ff" d="M5 5h14c8.84 0 16 6.72 16 15S27.84 35 19 35H5V17h13a3 3 0 0 1 0 6h-6v5h7c4.97 0 9-3.58 9-8s-4.03-8-9-8H5Z"/></svg>DentaBill</b><a href="#scene">How it works</a><a href="#works">Coverage</a><a class="btn" href="#works">Get started free</a></div></nav>
+<main>
+<section class="scene" id="scene"><div class="pin">
+  <div class="step"><div class="wrap"><div class="in"><h1>The voice that chases your dental claims.</h1><p>DentaBill phones the insurer, waits on hold, talks to the representative and writes down what happens next.</p><div class="row"><a class="btn" href="#works">Get started free</a><button class="btn play" data-play aria-pressed="false"><span>Hear it make a call</span></button></div></div></div></div>
+  <div class="step"><div class="wrap"><div class="in"><h2>It dials and gets through the menu.</h2><p>Upload your open claims. DentaBill picks up the phone and presses the right keys for provider services and claim status.</p></div></div></div>
+  <div class="step"><div class="wrap"><div class="in"><h2>It waits out the hold.</h2><div class="time" id="hold">0:00</div><p>Eighteen minutes in this example call, with nobody at your practice listening.</p></div></div></div>
+  <div class="step"><div class="wrap"><div class="in"><h2>It asks about your patient’s claim.</h2><p>A person answers, and DentaBill has the claim number and the date of service ready.</p></div></div></div>
+  <div class="step"><div class="wrap"><div class="in"><h2>You get the answer.</h2><dl><dt>Status</dt><dd>Pending review</dd><dt>Next step</dt><dd>Follow up in 10 business days</dd><dt>Reference</dt><dd>SIM-2026-1042</dd></dl></div></div></div>
+  <div class="say"><div class="wrap"><time id="time">0:00</time><span id="line"></span></div></div>
+</div></section>
+<section class="below" id="works"><div class="wrap"><h2>Ready for the insurers and systems you already use.</h2><div class="two"><div><h3>Calls about claim status</h3><p>Delta Dental PPO<br>Cigna Dental<br>MetLife Dental</p></div><div><h3>Reads CSV exports from</h3><p>Dentrix<br>Eaglesoft<br>Open Dental</p></div></div>
+<div class="last"><h2>Hand over your next hold.</h2><div class="row"><a class="btn" href="#works">Get started free</a><a class="btn" href="#works">Book a demo</a></div></div>
+<small><span>Free for practices</span><span>No credit card</span><span>BAA available on request</span><span>The call and claim shown here are synthetic.</span></small></div></section>
+</main>
+<script src="core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const steps=[...document.querySelectorAll('.step')],scene=$('#scene');let gl=null;
+try{
+  const N=innerWidth<800?16000:34000;
+  const r=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const world=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,60);
+  /* Shapes are drawn in 2D, sampled, then given a rounded depth from their distance to the edge. */
+  const sample=(draw,depth)=>{const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';draw(g);
+    const d=g.getImageData(0,0,220,220).data,on=(x,y)=>x>=0&&y>=0&&x<220&&y<220&&d[(y*220+x)*4+3]>128,pts=[];
+    for(let y=0;y<220;y++)for(let x=0;x<220;x++)if(on(x,y)){let e=1;while(e<26&&on(x+e,y)&&on(x-e,y)&&on(x,y+e)&&on(x,y-e))e++;pts.push([x,y,e]);}
+    const a=new Float32Array(N*3);for(let i=0;i<N;i++){const[x,y,e]=pts[Math.random()*pts.length|0],z=Math.sqrt(1-(1-Math.min(1,e/26))**2)*depth;a.set([(x-110+Math.random())/42,(110-y+Math.random())/42,(Math.random()<.5?-1:1)*z*(.9+Math.random()*.1)],i*3);}return a;};
+  const orb=new Float32Array(N*3),wave=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),f=i*2.39996,R=i%7===0?2.05+Math.random()*.5:2;orb.set([Math.cos(f)*q*R,y*R,Math.sin(f)*q*R],i*3);
+    const b=i%41;wave.set([(b-20)*.1+(Math.random()-.5)*.045,Math.random()*2-1,(Math.random()-.5)*.34],i*3);}
+  const phone=sample(g=>{g.translate(110,110);g.rotate(-.72);g.lineWidth=30;g.beginPath();g.moveTo(-62,18);g.quadraticCurveTo(0,-58,62,18);g.stroke();for(const s of[-1,1]){g.save();g.translate(s*66,26);g.rotate(s*.5);g.beginPath();g.roundRect(-25,-20,50,48,15);g.fill();g.restore();}},.62);
+  const ring=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.2832,b=Math.random()*6.2832,q=i%3,R=[1.15,1.65,2.15][q];ring.set([Math.cos(a)*(R+.045*Math.cos(b)),Math.sin(a)*(R+.045*Math.cos(b)),.045*Math.sin(b)],i*3);}
+  const tooth=sample(g=>{g.beginPath();g.moveTo(110,44);g.bezierCurveTo(88,30,44,26,38,74);g.bezierCurveTo(34,108,54,120,60,156);g.bezierCurveTo(64,184,72,196,82,194);g.bezierCurveTo(96,191,92,142,110,142);g.bezierCurveTo(128,142,124,191,138,194);g.bezierCurveTo(148,196,156,184,160,156);g.bezierCurveTo(166,120,186,108,182,74);g.bezierCurveTo(176,26,132,30,110,44);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=13;g.beginPath();g.moveTo(80,92);g.lineTo(103,114);g.lineTo(143,68);g.stroke();},.85);
+  const geo=new THREE.BufferGeometry(),seed=new Float32Array(N*3).map(()=>Math.random());
+  [['position',orb],['p1',phone],['p2',ring],['p3',wave],['p4',tooth],['seed',seed]].forEach(([k,a])=>geo.setAttribute(k,new THREE.BufferAttribute(a,3)));
+  const bars=new Array(41).fill(.05);
+  const u={t:{value:0},m:{value:0},lev:{value:0},bars:{value:bars},px:{value:1},mouse:{value:new THREE.Vector2(9,9)}};
+  const mat=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute vec3 p1,p2,p3,p4,seed;uniform float t,m,lev,px,bars[41];uniform vec2 mouse;varying float a,w;
+  mat2 R(float q){float c=cos(q),s=sin(q);return mat2(c,-s,s,c);}
+  void main(){vec3 o=position;float n=sin(o.x*2.3+t*.9)*sin(o.y*2.7-t*.7)*sin(o.z*2.1+t*.8);o*=1.+n*(.1+lev*.42)+lev*.08;o.xz*=R(t*.16);
+  vec3 b=p1;b.xz*=R(sin(t*.5)*.45);b.y+=sin(t*1.1)*.06;
+  vec3 c=p2;float rr=length(c.xy);c.xy*=1.+sin(rr*4.-t*2.2)*.045;c.z+=sin(rr*3.-t*2.)*.35;c.xz*=R(.55+sin(t*.3)*.2);c.yz*=R(.35);
+  vec3 d=p3;int k=int(floor(d.x/.1+20.5));float h=.06;for(int i=0;i<41;i++)if(i==k)h=bars[i];d.y*=.05+h*1.9;d.xz*=R(sin(t*.4)*.3);
+  vec3 e=p4;e.xz*=R(sin(t*.45)*.55);
+  float s=seed.x*.35;
+  #define G(i) smoothstep(s,s+.65,clamp(m-float(i),0.,1.))
+  vec3 q=mix(mix(mix(mix(o,b,G(0)),c,G(1)),d,G(2)),e,G(3));
+  float f=fract(m),fly=sin(clamp(f,0.,1.)*3.14159);q+=(seed-.5)*fly*vec3(2.6,2.6,3.4);q.xy*=R(fly*(seed.y-.5)*1.1);
+  vec4 v=modelViewMatrix*vec4(q,1.);vec4 g=projectionMatrix*v;vec2 z=g.xy/g.w-mouse;float push=exp(-dot(z,z)*26.);v.xyz+=normalize(vec3(z,.4))*push*.45;
+  gl_Position=projectionMatrix*v;w=seed.z;a=clamp(1.25-(-v.z-6.)*.13,.12,1.)*(.5+.5*seed.y);gl_PointSize=px*(1.7+seed.z*seed.z*3.4)*(9./-v.z);}`,
+  fragmentShader:`varying float a,w;void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.05,d);vec3 c=mix(vec3(.2,.47,1.),vec3(.62,.87,1.),w);c=mix(c,vec3(1.),smoothstep(.86,1.,w));gl_FragColor=vec4(c*1.15,k*a*.95);}`});
+  const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;world.add(pts);
+  const size=()=>{const w=innerWidth,h=innerHeight,slim=w<800;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=slim?13:9;cam.updateProjectionMatrix();u.px.value=Math.min(devicePixelRatio,2);pts.position.set(slim?0:Math.min(2.35,1.25*cam.aspect),slim?1.9:0,0);};size();addEventListener('resize',size);
+  const aim=new THREE.Vector2(9,9);if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>aim.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));
+  let m=0,lev=0;
+  gl=(now,dt,stage)=>{m=still?Math.round(stage):mix(m,stage,1-Math.pow(.002,dt));const L=level(call.t);lev=mix(lev,L,1-Math.pow(L>lev?1e-8:.01,dt));
+    for(let i=0;i<41;i++){const k=Math.abs(i-20),T=level(Math.max(0,call.t-k*.035)),v=(T*(.45+.55*Math.abs(Math.sin(i*1.7+now*3))))*(1-k/27);bars[i]=mix(bars[i],Math.max(.05,v),.35);}
+    u.t.value=still?3:now;u.m.value=Math.min(3.999,m);u.lev.value=lev;u.mouse.value.lerp(aim,.12);r.render(world,cam);};
+}catch(e){console.warn(e);}
+let shown=-2;
+loop((now,dt)=>{
+  const p=progress(scene)*4.35,b=scene.getBoundingClientRect().bottom;
+  /* Each shape holds still for most of its step and changes in the gap between two. */
+  const i=Math.min(4,Math.floor(p)),turn=Math.min(4,i+ease(.52,.98,p-i)),stage=still?Math.round(turn):turn;
+  $('nav').classList.toggle('lit',b<60);
+  if(!call.sound&&!still&&p>.6&&b>0)call.t=p<1.6?mix(1,14,(p-.6)/1):p<2.55?mix(15.3,17.7,(p-1.6)/.95):p<3.55?20.2+(now%5):p<4.2?31:35.5;
+  if(b>0)gl?.(now,dt,stage);
+  steps.forEach((s,k)=>{const d=stage-k,o=1-ease(.12,.42,Math.abs(d));s.style.opacity=o;s.style.transform=`translateY(${-d*46}px)`;s.style.visibility=o<.01?'hidden':'visible';});
+  const h=Math.floor(ease(1.75,2.5,p)*1080);$('#hold').textContent=`${Math.floor(h/60)}:${String(h%60).padStart(2,'0')}`;
+  $('#time').textContent=clock(call.t);
+  const c=cueAt(call.t);if(c!==shown){shown=c;const q=CUES[c],e=$('#line');e.textContent='';if(q){const t=document.createElement('b');t.textContent=NAMES[q.who]+'  ';e.append(t,q.text);}else e.textContent='Calling Delta Dental';}
+});
+}
+</script>
+</body>
+</html>
