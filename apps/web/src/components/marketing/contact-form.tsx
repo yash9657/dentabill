@@ -88,7 +88,7 @@ export function ContactForm(): React.ReactElement {
             data?.message ??
             (response.status === 429
               ? 'Too many submissions from this network. Try again in a few minutes.'
-              : 'Something went wrong sending that. Try again or write to hello@dentabill.example.'),
+              : 'Something went wrong sending that. Try again in a few minutes.'),
         });
         return;
       }
@@ -96,7 +96,7 @@ export function ContactForm(): React.ReactElement {
       form.reset();
     } catch {
       setSubmitError({
-        message: 'Network error sending the form. Try again or write to hello@dentabill.example.',
+        message: 'Network error sending the form. Check your connection and try again.',
       });
     }
   };

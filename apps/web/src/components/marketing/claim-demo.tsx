@@ -6,7 +6,7 @@ export function ClaimDemo(): React.ReactElement {
   return (
     <section className="claim-demo" aria-labelledby="demo-video-heading">
       <header className="demo-topline">
-        <h2 id="demo-video-heading">Watch DentaBill make a call</h2>
+        <h2 id="demo-video-heading">Watch a simulated call</h2>
         <span className="demo-label">67 seconds · synthetic demo</span>
       </header>
       <video

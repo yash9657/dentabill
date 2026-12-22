@@ -72,7 +72,7 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
     items: [
       {
         q: 'How long does setup take?',
-        a: 'Most practices are running on the same day they sign up. Onboarding is: create an account, sign the BAA, upload a sample CSV from your practice management system, and tell us which payers you want covered first.',
+        a: 'Most practices are running on the same day they sign up. Onboarding is: create an account, upload a sample CSV with made-up patients, and tell us which payers you want covered first. We sign a BAA before any real patient data is used.',
       },
       {
         q: 'Do I need to involve IT?',
@@ -117,9 +117,8 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
         q: 'Do you sign a BAA?',
         a: (
           <>
-            Yes, with every customer regardless of tier. The standard agreement is on the{' '}
-            <a href="/security">security page</a>. Enterprise customers can request a redlined
-            version.
+            Yes, before any real patient data is used. <a href="/contact">Ask us for a draft</a>, or
+            read how it works on the <a href="/security">security page</a>.
           </>
         ),
       },
@@ -129,7 +128,7 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
       },
       {
         q: 'How long are call recordings kept?',
-        a: 'Per your BAA, typically two years. Recordings are encrypted at rest and access-logged. They are purgeable on request within seven days.',
+        a: 'There are none today, because calls are simulated. Once live calling opens, your BAA will set how long recordings are kept.',
       },
     ],
   },
@@ -138,16 +137,20 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
     heading: 'Which insurance companies the agent can call.',
     items: [
       {
-        q: 'Which payers are supported at launch?',
+        q: 'Is DentaBill calling payers today?',
+        a: 'Not yet. Calls in the product are simulated, so you can see the whole workflow with made-up claims. We will say so here when live calling opens.',
+      },
+      {
+        q: 'Which payers will be supported at launch?',
         a: 'Delta Dental PPO, Cigna Dental, and MetLife Dental at launch. The list grows on demand; if you tell us which payer is taking the most of your front desk time, we add it next.',
       },
       {
         q: 'What happens when a payer changes their IVR?',
-        a: 'The agent escalates to a human queue and we update the IVR map. The change usually lands within 24 hours. Calls in flight at the moment of change are retried after the update without billing twice.',
+        a: 'The plan is to hand the call to a person and update the phone menu map. You are never charged for a call, retried or not.',
       },
       {
         q: 'Can DentaBill handle denial calls and appeals?',
-        a: 'Initial follow-up and routine status calls, yes. Formal appeals are out of scope today; the agent flags claims that need an appeal so a human in your billing team can take them on.',
+        a: 'It is built for initial follow-up and routine status calls. Formal appeals are out of scope today; the agent flags claims that need an appeal so a human in your billing team can take them on.',
       },
     ],
   },
@@ -157,11 +160,11 @@ const FAQ_CATEGORIES: readonly FaqCategory[] = [
     items: [
       {
         q: 'Do you have an API?',
-        a: 'Yes. The API is documented (OpenAPI generated from Zod) and available with a typed client (`@dentabill/api-sdk`). API access is included at the Professional tier.',
+        a: 'Yes. The API is documented (OpenAPI generated from Zod) and available with a typed client (`@dentabill/api-sdk`). API access is free, like everything else.',
       },
       {
         q: 'Can I export call data to my own tools?',
-        a: 'Yes. Every claim, call event, and structured summary can be exported as CSV from the dashboard. Enterprise customers get streaming exports via webhook.',
+        a: 'Yes. Every claim, call event, and structured summary can be exported as CSV from the dashboard.',
       },
     ],
   },

@@ -20,7 +20,7 @@ describe('/security', () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /sign a baa with every customer/i }),
+      screen.getByRole('heading', { level: 2, name: /sign a baa before any real patient data/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: /vendors we share data with/i }),
@@ -33,14 +33,14 @@ describe('/security', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the sub-processor table with three columns and at least eight rows', () => {
+  it('renders the sub-processor table with three columns and every vendor in use', () => {
     render(<SecurityPage />);
     const table = screen.getByRole('table');
     expect(table).toBeInTheDocument();
     const headerCells = screen.getAllByRole('columnheader');
     expect(headerCells).toHaveLength(3);
     const dataRows = screen.getAllByRole('row').filter((r) => r.querySelectorAll('td').length > 0);
-    expect(dataRows.length).toBeGreaterThanOrEqual(8);
+    expect(dataRows.length).toBeGreaterThanOrEqual(5);
   });
 
   it('routes legal, security, and disclosure inquiries to the contact form', () => {

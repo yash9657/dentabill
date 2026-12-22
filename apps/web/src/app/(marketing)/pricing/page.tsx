@@ -12,15 +12,18 @@ export const metadata: Metadata = {
 const features = [
   [
     'Unlimited claim follow-up calls',
-    'Follow up with supported payers without call ceilings or overage charges.',
+    'No call ceilings or overage charges. Calls are simulated until live calling opens.',
   ],
   ['All supported payers from day one', 'Delta Dental PPO, Cigna Dental, and MetLife Dental.'],
   [
     'Structured claim status, not transcripts',
     'Get the status, denial reason, and a clear next-action plan.',
   ],
-  ['Privacy built into your workflow', 'Encrypted recordings and a BAA available on request.'],
-  ['Email support', 'Reach the team with questions, feedback, and feature requests.'],
+  [
+    'Privacy built into your workflow',
+    'Access limited to your organization, and a BAA before any real patient data.',
+  ],
+  ['Direct support', 'Send the team questions, feedback, and feature requests.'],
   ['Multi-user access', 'Bring your billing staff, providers, and office managers together.'],
 ] as const;
 

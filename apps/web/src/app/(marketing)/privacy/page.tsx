@@ -6,11 +6,11 @@ import { LegalDoc } from '../../../components/marketing/index.js';
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'DentaBill privacy policy. We collect the minimum information needed to call payers on your behalf, never sell or share patient data, and redact PHI from logs at the runtime layer.',
+    'DentaBill privacy policy. We collect the minimum information needed to follow up on claims, never sell patient data, and redact PHI from logs at the runtime layer.',
   alternates: { canonical: '/privacy' },
 };
 
-const EFFECTIVE_DATE = 'April 26, 2026';
+const EFFECTIVE_DATE = 'December 22, 2026';
 
 /**
  * /privacy — privacy policy.
@@ -31,7 +31,7 @@ export default function PrivacyPage(): React.ReactElement {
     <LegalDoc
       eyebrow="Privacy"
       title="A short, honest privacy policy."
-      lede="DentaBill collects the minimum information needed to call insurance payers on your behalf. We do not sell or share patient data. PHI is redacted from our logs by the runtime, before any application code can see it."
+      lede="DentaBill collects the minimum information needed to follow up on dental claims. Calls are simulated today, so please use made-up patient data. We do not sell patient data. PHI is redacted from our logs by the runtime, before any application code can see it."
       effective={EFFECTIVE_DATE}
     >
       <h2>Information we collect</h2>
@@ -48,9 +48,8 @@ export default function PrivacyPage(): React.ReactElement {
           touches our database in plain text. Member IDs are encrypted at rest.
         </li>
         <li>
-          <strong>Operational information.</strong> Call recordings, transcripts, and structured
-          summaries the agent produces. Recordings are encrypted at rest with AES-256 and
-          access-logged.
+          <strong>Operational information.</strong> Transcripts and structured summaries of calls.
+          Calls are simulated today, so there are no recordings of real conversations.
         </li>
       </ul>
       <p>
@@ -61,15 +60,15 @@ export default function PrivacyPage(): React.ReactElement {
 
       <h2>How we use information</h2>
       <p>
-        We use account and claim information to do the work you hired us to do: call payers,
-        navigate IVRs, talk to claims reps, and return structured status. We use operational
-        information to improve the agent and to give you an audit trail.
+        We use account and claim information to run the claim follow-up you ask for and return
+        structured status. We use operational information to improve the agent and to give you an
+        audit trail.
       </p>
       <p>
         We do not sell information. We do not share it with advertisers. We do not use claim
-        information to train general-purpose models. We do use Anthropic and Retell AI as{' '}
-        <a href="/security">sub-processors</a>; both are bound by data processing terms that
-        restrict use to the immediate task.
+        information to train general-purpose models. No AI vendor receives your claim data today:
+        calls and summaries are simulated. The <a href="/security">security page</a> lists who
+        processes data now and who we plan to add for live calling.
       </p>
 
       <h2>PHI specifically</h2>
@@ -92,8 +91,8 @@ export default function PrivacyPage(): React.ReactElement {
           a build-time error, not a code review heuristic.
         </li>
         <li>
-          Call recordings containing PHI are encrypted at rest, retained for the period your BAA
-          specifies, and purgeable on request within seven days.
+          We sign a BAA before any real patient data is used. It sets how long call recordings are
+          kept once live calling opens.
         </li>
       </ul>
       <p>
@@ -122,8 +121,8 @@ export default function PrivacyPage(): React.ReactElement {
       <h2>Retention and deletion</h2>
       <p>
         Account information is retained for the life of your DentaBill account. Claim information is
-        retained per your BAA, typically six years. Call recordings are retained per your BAA,
-        typically two years.
+        retained per your BAA, typically six years. There are no call recordings while calls are
+        simulated.
       </p>
       <p>
         You can delete an organisation, including all of its claim and call data, from the Settings
@@ -140,9 +139,8 @@ export default function PrivacyPage(): React.ReactElement {
         change. For deletion, see the previous section.
       </p>
       <p>
-        If you are a California resident exercising rights under the CCPA, write to{' '}
-        <a href="mailto:privacy@dentabill.example">privacy@dentabill.example</a>. We respond within
-        30 days.
+        If you are a California resident exercising rights under the CCPA, write to us through{' '}
+        <a href="/contact">our contact form</a>. We respond within 30 days.
       </p>
 
       <h2>Children</h2>
@@ -161,10 +159,8 @@ export default function PrivacyPage(): React.ReactElement {
 
       <h2>Contact</h2>
       <p>
-        Privacy questions: <a href="mailto:privacy@dentabill.example">privacy@dentabill.example</a>.
-        BAA questions: <a href="mailto:legal@dentabill.example">legal@dentabill.example</a>.
-        Security findings:{' '}
-        <a href="mailto:security@dentabill.example">security@dentabill.example</a>.
+        Send privacy questions, BAA questions and security findings through{' '}
+        <a href="/contact">our contact form</a>.
       </p>
     </LegalDoc>
   );
