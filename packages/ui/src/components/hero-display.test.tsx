@@ -10,12 +10,12 @@ describe('<HeroDisplay />', () => {
     expect(h.tagName).toBe('H1');
   });
 
-  it('applies the hero typography role + extralight weight (ADR-013)', () => {
+  it('applies the hero typography role + medium weight', () => {
     render(<HeroDisplay>Hero</HeroDisplay>);
     const h = screen.getByRole('heading', { name: 'Hero' });
     expect(h.className).toContain('text-hero');
     expect(h.className).toContain('font-display');
-    expect(h.className).toContain('font-semibold');
+    expect(h.className).toContain('font-medium');
   });
 
   it('renders as the child element when `asChild` is true', () => {
@@ -34,6 +34,6 @@ describe('<HeroDisplay />', () => {
     render(<HeroDisplay className="text-center">Centered</HeroDisplay>);
     const h = screen.getByRole('heading', { name: 'Centered' });
     expect(h.className).toContain('text-center');
-    expect(h.className).toContain('font-semibold');
+    expect(h.className).toContain('font-medium');
   });
 });

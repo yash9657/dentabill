@@ -162,7 +162,7 @@ export function ClaimsTable({
                 padding: '0 22px',
                 fontSize: 17,
                 borderTop: i === 0 ? 'none' : `1px solid ${C.borderSubtle}`,
-                background: v.hover ? '#fffaea' : C.white,
+                background: v.hover ? '#f5f8fe' : C.white,
                 opacity: v.enter,
                 transform: `translateY(${(1 - v.enter) * 24}px)`,
               }}

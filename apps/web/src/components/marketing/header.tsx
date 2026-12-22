@@ -9,8 +9,8 @@ import * as React from 'react';
 import { Wordmark } from './wordmark.js';
 
 /**
- * Marketing site header. Sticky white surface with an ink rule
- * with the wordmark on the left, primary nav in the centre on desktop,
+ * Marketing site header. Clear over the home page sky and solid white
+ * everywhere else, with the wordmark on the left, primary nav in the centre on desktop,
  * and a "Sign in" + "Start free trial" CTA pair on the right. Below
  * `lg`, the centre nav collapses into a hamburger menu that toggles a
  * mobile drawer rendered inline beneath the header.
@@ -34,6 +34,24 @@ export const MARKETING_NAV_LINKS: readonly { readonly href: string; readonly lab
   { href: '/faq', label: 'FAQ' },
 ];
 
+const SKY_ENDS_AFTER_SCREENS = 0.7;
+
+function useOverSky(enabled: boolean): boolean {
+  const [nearTop, setNearTop] = React.useState(true);
+  React.useEffect(() => {
+    if (!enabled) return;
+    const update = (): void => {
+      setNearTop(window.scrollY < window.innerHeight * SKY_ENDS_AFTER_SCREENS);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+    };
+  }, [enabled]);
+  return enabled && nearTop;
+}
+
 export interface MarketingHeaderProps {
   readonly className?: string;
 }
@@ -42,6 +60,8 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const drawerId = React.useId();
+  const overSky = useOverSky(pathname === '/') && !mobileOpen;
+  const linkColor = overSky ? 'text-white' : 'text-gray-dark hover:text-black';
 
   /**
    * Close the drawer on every route change. Without this, navigating
@@ -63,17 +83,15 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
   return (
     <header
       role="banner"
-      className={cn(
-        'marketing-header border-border-light sticky top-0 z-40 w-full border-b',
-        className,
-      )}
+      data-over-sky={overSky}
+      className={cn('marketing-header sticky top-0 z-40 w-full', className)}
     >
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
       <div className="mx-auto flex h-[76px] w-[calc(100%-40px)] max-w-[1200px] items-center justify-between gap-4 md:w-[calc(100%-5rem)]">
         <Link href="/" aria-label="DentaBill home" className="rounded-sm">
-          <Wordmark />
+          <Wordmark className={overSky ? 'text-white' : undefined} />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -83,7 +101,7 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
                 <Link
                   href={href}
                   aria-current={pathname === href ? 'page' : undefined}
-                  className="text-caption text-gray-dark hover:text-black"
+                  className={cn('text-caption', linkColor)}
                 >
                   {label}
                 </Link>
@@ -93,10 +111,10 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/sign-in" className="text-caption text-gray-dark hover:text-black">
+          <Link href="/sign-in" className={cn('text-caption', linkColor)}>
             Sign in
           </Link>
-          <Pill href="/sign-up" variant="black" size="sm" withArrow>
+          <Pill href="/sign-up" size="sm" className="bg-black hover:bg-black/85">
             Get started free
           </Pill>
         </div>
@@ -109,7 +127,10 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
           onClick={() => {
             setMobileOpen((v) => !v);
           }}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-black hover:bg-black/5 lg:hidden"
+          className={cn(
+            'inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-black/5 lg:hidden',
+            overSky ? 'text-white' : 'text-black',
+          )}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -147,7 +168,7 @@ export function MarketingHeader({ className }: MarketingHeaderProps): React.Reac
               </Link>
             </li>
             <li className="px-3 pt-2">
-              <Pill href="/sign-up" variant="black" size="sm" withArrow className="w-full">
+              <Pill href="/sign-up" size="sm" className="w-full bg-black hover:bg-black/85">
                 Get started free
               </Pill>
             </li>

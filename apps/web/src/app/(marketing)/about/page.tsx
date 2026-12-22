@@ -33,7 +33,7 @@ export default function AboutPage(): React.ReactElement {
       <PageHero title="Built for the people behind the practice." />
 
       <section className="page-container page-section split">
-        <p className="slab text-[clamp(26px,3vw,40px)]">
+        <p className="display text-[clamp(26px,3vw,40px)]">
           Two to three hours a day on the phone with insurance, and most of it is waiting.
         </p>
         <div className="reading">

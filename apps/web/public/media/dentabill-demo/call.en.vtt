@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:01.567 --> 00:00:05.333
+<v Phone menu>Thanks for calling Delta Dental. For provider services, press 2.
+
+00:00:05.633 --> 00:00:06.033
+[keypad tones: 2]
+
+00:00:06.167 --> 00:00:07.933
+<v Phone menu>For claim status, press 1.
+
+00:00:08.233 --> 00:00:08.633
+[keypad tones: 1]
+
+00:00:08.767 --> 00:00:10.533
+<v Phone menu>Enter the provider NPI.
+
+00:00:10.800 --> 00:00:12.467
+[keypad tones: NPI entered]
+
+00:00:12.633 --> 00:00:15.200
+<v Phone menu>Please hold for the next available representative.
+
+00:00:15.300 --> 00:00:17.600
+[hold music]
+
+00:00:17.733 --> 00:00:19.833
+<v Marcus (payer rep)>Provider services, this is Marcus.
+
+00:00:20.133 --> 00:00:25.300
+<v DentaBill agent>Hi Marcus! I’m checking a claim for DEMO1042, date of service September 18.
+
+00:00:25.600 --> 00:00:33.833
+<v Marcus (payer rep)>I see it. That claim is pending review. Follow up in 10 business days. Reference SIM-2026-1042.
+
+00:00:34.133 --> 00:00:35.500
+<v DentaBill agent>Perfect. Thanks, Marcus!

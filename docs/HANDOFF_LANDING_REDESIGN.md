@@ -1,6 +1,6 @@
 # Handoff: replace the landing redesign
 
-Written 2026-12-22. Status: **waiting for the founder to pick a direction.** Do not ship any of the three before that.
+Written 2026-12-22. Status: **the founder picked Live call, and it is built on `design/landing-v2`** (ADR-089). It is not in production until that branch is merged and deployed. Sections 1 to 6 are kept as the record of how it was chosen; `DESIGN.md` describes what was built.
 
 The yellow, ink and Besley redesign (PR #138, commit `a2d0b50`) was rejected as "absolutely horrible and pure ai slop", and its colours as "revolting". It is still live on usedentabill.xyz. This file covers what it changed, how to undo it, and what to build in its place.
 

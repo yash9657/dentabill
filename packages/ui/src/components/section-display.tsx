@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn } from '../lib/utils.js';
 
 /**
- * Besley section heading at weight 600, using text-section-heading.
+ * Geist section heading at weight 500, using text-section-heading.
  * Defaults to h2; working-screen titles use DashboardPageHeading instead.
  */
 export interface SectionDisplayProps extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -18,7 +18,7 @@ export const SectionDisplay = React.forwardRef<HTMLHeadingElement, SectionDispla
       <Comp
         ref={ref}
         className={cn(
-          'text-section-heading font-display text-balance font-semibold text-black',
+          'text-section-heading font-display text-balance font-medium text-black',
           className,
         )}
         {...props}

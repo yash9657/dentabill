@@ -67,7 +67,7 @@ export function CookieBanner({ storage }: CookieBannerProps = {}): React.ReactEl
     <div
       role="region"
       aria-label="Cookie notice"
-      className="shadow-card border-border-subtle fixed bottom-4 left-1/2 z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border bg-white p-4 sm:p-5"
+      className="shadow-card border-border-subtle fixed bottom-4 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-[26rem] -translate-x-1/2 rounded-lg border bg-white p-4 lg:left-4 lg:max-w-[22rem] lg:translate-x-0"
     >
       <div className="flex gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-caption text-gray-dark text-balance">

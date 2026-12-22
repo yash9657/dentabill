@@ -26,7 +26,7 @@ const MARKETING_ROUTES: readonly {
   readonly h1Match: RegExp;
   readonly title: string;
 }[] = [
-  { path: '/', h1Match: /we’ll hold/i, title: 'Landing' },
+  { path: '/', h1Match: /calls dental insurance for you/i, title: 'Landing' },
   { path: '/about', h1Match: /built for the people behind the practice/i, title: 'About' },
   { path: '/pricing', h1Match: /free for practices/i, title: 'Pricing' },
   { path: '/security', h1Match: /patient data, handled with care/i, title: 'Security' },

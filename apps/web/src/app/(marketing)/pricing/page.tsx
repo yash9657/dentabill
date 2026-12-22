@@ -83,7 +83,7 @@ export default function PricingPage(): React.ReactElement {
         <div className="page-container">
           <h2>No card required. No trial period. Just log in and use it.</h2>
           <div>
-            <Pill href="/sign-up" size="lg" withArrow>
+            <Pill href="/sign-up" size="lg" className="bg-black hover:bg-black/85">
               Get started free
             </Pill>
           </div>

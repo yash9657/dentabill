@@ -1,43 +1,43 @@
 /* DentaBill tokens. Keep in sync with tokens.ts. */
 @theme {
   --spacing: 0.25rem;
-  --color-ink-inverse: #fff8e1;
-  --color-danger-soft: #fcebec;
-  --color-danger: #b4232f;
-  --color-warning-soft: #fdebdc;
-  --color-warning: #a04a00;
-  --color-success-soft: #e6f4ea;
-  --color-success: #1b7a43;
+  --color-ink-inverse: #eaf2ff;
+  --color-danger-soft: #fdecee;
+  --color-danger: #b3261e;
+  --color-warning-soft: #fdf0dd;
+  --color-warning: #8f4a00;
+  --color-success-soft: #e4f6ec;
+  --color-success: #0f7045;
   --color-cream: #ffffff;
-  --color-canvas: #f6f6f4;
-  --color-highlight: #ffc81f;
-  --color-brand-soft: #ffe9a3;
-  --color-brand-hover: #3a372f;
-  --color-brand: #1b1a17;
+  --color-canvas: #f5f8fe;
+  --color-sky: #1f5eff;
+  --color-brand-soft: #e4edff;
+  --color-brand-hover: #123fb0;
+  --color-brand: #1a4fd6;
   --color-white: #ffffff;
-  --color-gray-light: #f3f3f0;
-  --color-gray-light-alt: #f9f9f7;
-  --color-warm-stone: #f3f3f1;
-  --color-black: #1b1a17;
+  --color-gray-light: #f0f4fb;
+  --color-gray-light-alt: #f8faff;
+  --color-warm-stone: #eaf2ff;
+  --color-black: #0c1a33;
 
-  --color-gray-dark: #4c4a44;
-  --color-gray-warm: #66635b;
+  --color-gray-dark: #42526f;
+  --color-gray-warm: #56668a;
 
-  --color-border-light: #dad8d1;
-  --color-border-subtle: #eae9e4;
+  --color-border-light: #d3dcec;
+  --color-border-subtle: #e4eaf5;
 
-  --color-status-active: #a86b00;
+  --color-status-active: #1a4fd6;
 
-  --color-ring-blue: #1b1a17;
+  --color-ring-blue: #1a4fd6;
 
-  --color-grid-cyan: #fff3c9;
+  --color-grid-cyan: #eaf2ff;
 
   --shadow-inset-border: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
   --shadow-inset-dark: rgba(0, 0, 0, 0.1) 0px 0px 0px 0.5px inset;
   --shadow-outline-ring: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
   --shadow-soft-elevation: rgba(0, 0, 0, 0.04) 0px 4px 4px;
   --shadow-card: rgba(0, 0, 0, 0.4) 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 4px 4px;
-  --shadow-warm: rgba(78, 50, 23, 0.04) 0px 6px 16px;
+  --shadow-warm: rgba(10, 42, 107, 0.06) 0px 6px 16px;
   --shadow-edge: rgba(0, 0, 0, 0.08) 0px 0px 0px 0.5px;
   --shadow-inset-ring: rgba(0, 0, 0, 0.1) 0px 0px 0px 1px inset;
   --shadow-card-layered:
@@ -46,27 +46,27 @@
 
   --radius-minimal: 2px;
   --radius-subtle: 4px;
-  --radius-standard: 6px;
-  --radius-comfortable: 6px;
-  --radius-md: 6px;
-  --radius-card: 8px;
-  --radius-card-large: 8px;
-  --radius-section: 8px;
-  --radius-warm-button: 6px;
+  --radius-standard: 10px;
+  --radius-comfortable: 10px;
+  --radius-md: 8px;
+  --radius-card: 14px;
+  --radius-card-large: 20px;
+  --radius-section: 24px;
+  --radius-warm-button: 10px;
   --radius-pill: 9999px;
 
-  --font-display: var(--font-besley), Georgia, serif;
-  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-display: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
+  --font-body: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
   --font-mono:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --text-hero: clamp(2.75rem, 5.4vw, 4.75rem);
   --text-hero--line-height: 1.08;
-  --text-hero--letter-spacing: -0.96px;
+  --text-hero--letter-spacing: -0.045em;
 
   --text-section-heading: clamp(2rem, 3.6vw, 3.25rem);
-  --text-section-heading--line-height: 1.17;
-  --text-section-heading--letter-spacing: 0;
+  --text-section-heading--line-height: 1.08;
+  --text-section-heading--letter-spacing: -0.04em;
 
   --text-card-heading: 26px;
   --text-card-heading--line-height: 1.13;

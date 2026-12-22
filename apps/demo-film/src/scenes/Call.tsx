@@ -121,7 +121,7 @@ function PhoneTree({ f }: { readonly f: number }): React.ReactElement {
                   background: step.last ? C.brandSoft : C.white,
                   color: step.last ? C.brand : C.ink,
                   border: `1px solid ${step.last ? C.brandSoft : C.border}`,
-                  boxShadow: `0 0 0 ${(1 - Math.min(1, p)) * 10}px rgba(27,26,23,0.15)`,
+                  boxShadow: `0 0 0 ${(1 - Math.min(1, p)) * 10}px rgba(12,26,51,0.15)`,
                 }}
               >
                 <Icon size={18} color={C.brand} /> {step.label}
@@ -245,8 +245,8 @@ function Bubble({ item, f }: { readonly item: Item; readonly f: number }): React
             width: 34,
             height: 34,
             borderRadius: 99,
-            background: '#fff3c9',
-            color: '#5c4300',
+            background: '#e4edff',
+            color: '#1a4fd6',
             display: 'grid',
             placeItems: 'center',
             fontWeight: 700,
@@ -264,12 +264,12 @@ function Bubble({ item, f }: { readonly item: Item; readonly f: number }): React
           borderRadius: 18,
           borderBottomRightRadius: agent ? 6 : 18,
           borderBottomLeftRadius: agent ? 18 : 6,
-          background: agent ? C.brand : '#f3f3f0',
+          background: agent ? C.brand : '#f0f4fb',
           color: agent ? C.white : C.ink,
           border: 'none',
           fontSize: 17,
           lineHeight: 1.45,
-          boxShadow: '0 6px 16px -10px rgba(15,14,12,0.35)',
+          boxShadow: '0 6px 16px -10px rgba(10,42,107,0.35)',
         }}
       >
         <div style={{ fontSize: 13, fontWeight: 600, opacity: 0.75, marginBottom: 3 }}>
@@ -557,7 +557,7 @@ function RightPanel({ f }: { readonly f: number }): React.ReactElement {
         background: C.white,
         borderRadius: 18,
         border: `1px solid ${glow > 0 ? C.brand : C.borderSubtle}`,
-        boxShadow: `0 0 0 ${glow * 8}px rgba(27,26,23,${glow * 0.15})`,
+        boxShadow: `0 0 0 ${glow * 8}px rgba(12,26,51,${glow * 0.15})`,
         overflow: 'hidden',
       }}
     >

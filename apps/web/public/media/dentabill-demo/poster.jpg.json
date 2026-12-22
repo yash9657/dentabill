@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "asset": "apps/web/public/media/dentabill-demo/poster.jpg",
   "source": "apps/demo-film (Remotion composition DemoFilm)",
-  "origin": "Remotion still of the Poster composition (apps/demo-film/src/Poster.tsx), rendered by apps/demo-film/render.sh from authored React components, the DentaBill logo and self-hosted Inter/Besley. No image-generation model.",
+  "origin": "Remotion still of the Poster composition (apps/demo-film/src/Poster.tsx), rendered by apps/demo-film/render.sh from authored React components, the DentaBill logo and self-hosted Geist. No image-generation model.",
   "process": {
     "tool": "Remotion 4.0.531 + FFmpeg",
     "width": 1600,
     "height": 900
   },
-  "videoSha256": "5813eebbee3fc3574ee0523d1cda292efb2b0c61379943612a03dc99edb7c98f",
-  "assetSha256": "f0fa9ed642e38b678cb6ce0e365154d57c55c998c57d4d6c76a0ec592e92522f"
+  "videoSha256": "3ae160e1d0272ffabc0ad06884b66bf0f96ac66c5310e17c308a24f6c9bb7644",
+  "assetSha256": "480858382bbef9bcc85f7d0ecf25c08be0304c5f35fe91c41042af9d828c3fba"
 }

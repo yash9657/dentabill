@@ -36,7 +36,7 @@ export function AppFrame({
         height: WIN.h,
         borderRadius: 22,
         background: C.canvas,
-        boxShadow: '0 50px 120px -30px rgba(15,14,12,0.35), 0 0 0 1px rgba(27,26,23,0.08)',
+        boxShadow: '0 50px 120px -30px rgba(10,42,107,0.35), 0 0 0 1px rgba(12,26,51,0.08)',
         overflow: 'hidden',
         fontFamily: FONT_BODY,
         color: C.ink,

@@ -2374,7 +2374,7 @@ with kinetic type, zoom-to-action camera moves and sound design, readable with t
 
 ## ADR-088 — Phone-directory identity: yellow, ink and Besley
 
-**Date:** 2026-12-22. **Status:** accepted. Supersedes the pine, sage and ivory palette and the
+**Date:** 2026-12-22. **Status:** superseded by ADR-089. Supersedes the pine, sage and ivory palette and the
 Newsreader display face, and ADR-087's film colours (its story, audio and timing stay).
 
 The owner asked for a full landing-page revamp and a different colour scheme across the site,
@@ -2388,3 +2388,22 @@ because the green-and-cream look was too close to getmargent.com.
    opened, one example call drawn to scale, and a sample phone-message slip. Inner pages share
    `PageHero` and `ClosingBand`. Product, legal and security claims are unchanged.
 4. The film, poster, transcript page, logos and app icons were re-rendered in the new palette.
+
+## ADR-089 — Live call: sky, Geist and a scroll-told demo call
+
+**Date:** 2026-12-22. **Status:** accepted. Supersedes ADR-088's palette, type, corners and home page.
+
+The owner rejected ADR-088's look and colours. Three moving prototypes were built from research into
+live sites (`docs/HANDOFF_LANDING_REDESIGN.md`), and the owner chose “Live call”.
+
+1. The palette is sky blue `#1f5eff` (new `sky` token, replacing `highlight`), action blue `#1a4fd6`,
+   navy `#0c1a33`, pale blue surfaces and peach at the horizon. Other token names stay, so the
+   dashboard and Clerk screens change with them.
+2. Geist replaces Besley and Inter. Geist and Geist Mono are vendored and loaded with
+   `next/font/local`, because a build failed inside `next/font/google` on PR #139.
+3. The home page opens with `LiveCall`: a demo call in a window over a WebGL sky, told by scrolling,
+   with playable audio cut from the demo film. This is an exception to the “Framer Motion only,
+   ≤200ms” rule in `UX_RULES.md`, limited to public marketing pages. It adds no dependency.
+4. The scene must stop off screen, hold still under reduced motion, fall back to CSS without WebGL,
+   and give assistive technology the full transcript.
+5. The film, poster, transcript page, logos and app icons were re-rendered in the new palette.

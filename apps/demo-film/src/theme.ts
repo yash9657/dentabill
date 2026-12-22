@@ -2,29 +2,29 @@ import { Easing, interpolate, spring } from 'remotion';
 
 /** DESIGN.md tokens. */
 export const C = {
-  brand: '#1b1a17',
-  brandDeep: '#0f0e0c',
-  brandSoft: '#ffe9a3',
-  highlight: '#ffc81f',
+  brand: '#1a4fd6',
+  brandDeep: '#123a9e',
+  brandSoft: '#e4edff',
+  highlight: '#ffe3d3',
   cream: '#ffffff',
-  canvas: '#f6f6f4',
+  canvas: '#f5f8fe',
   white: '#ffffff',
-  ink: '#1b1a17',
-  grayDark: '#4c4a44',
-  grayWarm: '#66635b',
-  border: '#dad8d1',
-  borderSubtle: '#eae9e4',
-  inkInverse: '#fff8e1',
-  success: '#1b7a43',
-  successSoft: '#e6f4ea',
-  warning: '#a04a00',
-  warningSoft: '#fdebdc',
-  danger: '#b4232f',
-  dangerSoft: '#fcebec',
+  ink: '#0c1a33',
+  grayDark: '#42526f',
+  grayWarm: '#56668a',
+  border: '#d3dcec',
+  borderSubtle: '#e4eaf5',
+  inkInverse: '#ffffff',
+  success: '#0f7045',
+  successSoft: '#e4f6ec',
+  warning: '#8f4a00',
+  warningSoft: '#fdf0dd',
+  danger: '#b3261e',
+  dangerSoft: '#fdecee',
 } as const;
 
-export const FONT_BODY = 'Inter, system-ui, sans-serif';
-export const FONT_DISPLAY = 'Besley, Georgia, serif';
+export const FONT_BODY = 'Geist, system-ui, sans-serif';
+export const FONT_DISPLAY = 'Geist, sans-serif';
 export const FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 export const FPS = 30;

@@ -68,7 +68,7 @@ describe('@dentabill/ui — design tokens', () => {
     });
 
     it('keeps the live status accent legible', () => {
-      expect(tokens.color.statusActive).toBe('#a86b00');
+      expect(tokens.color.statusActive).toBe('#1a4fd6');
     });
   });
 
@@ -94,8 +94,8 @@ describe('@dentabill/ui — design tokens', () => {
       );
     });
 
-    it('warm shadow uses the warm color (rgba(78,50,23,...)) not neutral black', () => {
-      expect(tokens.shadow.warm).toContain('78,50,23');
+    it('raised surfaces cast a navy shadow, not neutral black', () => {
+      expect(tokens.shadow.warm).toContain('10,42,107');
     });
   });
 
@@ -122,16 +122,16 @@ describe('@dentabill/ui — design tokens', () => {
   });
 
   describe('typography', () => {
-    it('display weights suit the slab display face', () => {
-      expect(tokens.typography.weight.displayHero).toBe('600');
-      expect(tokens.typography.weight.display).toBe('600');
+    it('display weights suit the Geist display face', () => {
+      expect(tokens.typography.weight.displayHero).toBe('500');
+      expect(tokens.typography.weight.display).toBe('500');
     });
 
     it('hero type scales fluidly between phone and desktop', () => {
       expect(tokens.typography.size.hero).toEqual({
         fontSize: 'clamp(2.75rem, 5.4vw, 4.75rem)',
         lineHeight: '1.08',
-        letterSpacing: '-0.96px',
+        letterSpacing: '-0.045em',
       });
     });
 
