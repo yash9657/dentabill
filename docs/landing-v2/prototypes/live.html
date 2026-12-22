@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DentaBill live call direction</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        --ink: #0c1a33;
+        --soft: #56668a;
+        --blue: #1f5eff;
+        --line: #e4eaf5;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          17px/1.55 Geist,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 1.03;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(42px, 5.8vw, 82px);
+      }
+      h2 {
+        font-size: clamp(34px, 4.4vw, 62px);
+      }
+      .wrap {
+        width: min(1180px, 100% - 40px);
+        margin-inline: auto;
+      }
+      nav {
+        position: fixed;
+        z-index: 9;
+        inset: 0 0 auto;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        color: #fff;
+      }
+      nav.on {
+        background: #ffffffde;
+        backdrop-filter: blur(16px);
+        color: var(--ink);
+      }
+      nav .wrap {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        height: 72px;
+        font-size: 15px;
+      }
+      nav b {
+        margin-right: auto;
+        font-weight: 600;
+        font-size: 19px;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+        font:
+          500 16px Geist,
+          sans-serif;
+        cursor: pointer;
+        transition: transform 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #7fb0ff;
+        outline-offset: 3px;
+      }
+      .btn.play {
+        background: #ffffff2b;
+        color: #fff;
+        box-shadow: 0 0 0 1px #ffffff66 inset;
+        backdrop-filter: blur(12px);
+      }
+      .btn[data-play]::before {
+        content: '';
+        border: solid transparent;
+        border-width: 6px 0 6px 10px;
+        border-left-color: currentColor;
+      }
+      .btn[data-play][aria-pressed='true']::before {
+        border: 0;
+        width: 11px;
+        height: 11px;
+        background: currentColor;
+      }
+      nav .btn {
+        min-height: 40px;
+        font-size: 15px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .stage {
+        height: 480vh;
+        position: relative;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+      }
+      #sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(#1f5eff, #a9ceff 60%, #ffe9da);
+      }
+      .intro {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        padding-top: clamp(104px, 15vh, 150px);
+        color: #fff;
+        text-align: center;
+      }
+      .intro h1 {
+        max-width: 12em;
+        margin-inline: auto;
+      }
+      .intro p {
+        max-width: 35em;
+        margin: 20px auto 26px;
+        font-size: 19px;
+      }
+      .intro .row {
+        justify-content: center;
+      }
+      .cam {
+        position: absolute;
+        inset: 0;
+        perspective: 1700px;
+      }
+      .app {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1080px;
+        height: 640px;
+        margin: -320px 0 0 -540px;
+        transform-style: preserve-3d;
+        border-radius: 20px;
+        background: #ffffffeb;
+        box-shadow:
+          0 0 0 1px #ffffffb3 inset,
+          0 90px 140px -50px #0a2a6b99;
+        display: grid;
+        grid-template: 64px 1fr/1.35fr 1fr;
+        overflow: clip;
+        will-change: transform;
+      }
+      .app header {
+        grid-column: 1/3;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 500;
+      }
+      .app header span {
+        font-weight: 400;
+        color: var(--soft);
+      }
+      .app header time {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #e2483d;
+      }
+      .talk {
+        min-height: 0;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow: clip;
+      }
+      .msg {
+        max-width: 84%;
+        align-self: flex-start;
+        padding: 11px 15px;
+        border-radius: 14px 14px 14px 4px;
+        background: #eef2fa;
+        font-size: 15.5px;
+        line-height: 1.4;
+        animation: in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .msg small {
+        display: block;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .msg.agent {
+        align-self: flex-end;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 14px 14px 4px 14px;
+      }
+      .msg.agent small {
+        color: #fff;
+      }
+      .msg.key,
+      .msg.hold {
+        align-self: flex-end;
+        background: #dfe9ff;
+        border-radius: 99px;
+        padding: 7px 15px;
+        font-weight: 500;
+        color: #1546c4;
+        font-size: 15px;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.97);
+        }
+      }
+      .side {
+        border-left: 1px solid var(--line);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        background: #fafcff;
+      }
+      .side .state {
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      #wave {
+        width: 100%;
+        height: 190px;
+      }
+      .out {
+        margin-top: auto;
+        padding: 20px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow:
+          0 0 0 1px var(--line),
+          0 18px 40px -26px #0a2a6b80;
+        transition:
+          opacity 0.5s,
+          transform 0.5s;
+      }
+      .out.wait {
+        opacity: 0.4;
+        transform: translateY(8px);
+      }
+      .out p {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .out strong {
+        display: block;
+        font-weight: 500;
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 3px 0 12px;
+      }
+      .cap {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        bottom: clamp(14px, 2.6vh, 28px);
+        text-align: center;
+        color: var(--ink);
+        opacity: 0;
+      }
+      .cap span {
+        display: inline-block;
+        padding: 14px 26px;
+        border-radius: 99px;
+        background: #fff;
+        box-shadow: 0 20px 50px -20px #0a2a6b99;
+        font-size: clamp(18px, 2vw, 25px);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .many {
+        padding: clamp(90px, 12vw, 170px) 0;
+        overflow: clip;
+      }
+      .many .wrap > p {
+        max-width: 32em;
+        margin: 22px 0 54px;
+        color: var(--soft);
+        font-size: 19px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .tile {
+        border-radius: 16px;
+        padding: 18px;
+        background: #f3f7ff;
+        transition:
+          background 0.5s,
+          color 0.5s;
+        font-size: 15px;
+        min-height: 128px;
+        display: flex;
+        flex-direction: column;
+      }
+      .tile b {
+        font-weight: 500;
+      }
+      .tile span {
+        color: var(--soft);
+        transition: color 0.5s;
+      }
+      .tile canvas {
+        width: 100%;
+        height: 30px;
+        margin-top: auto;
+      }
+      .tile.done {
+        background: var(--blue);
+        color: #fff;
+      }
+      .tile.done span {
+        color: #fff;
+      }
+      .fine {
+        font-size: 14px !important;
+        color: var(--soft);
+        margin-top: 20px !important;
+      }
+      .works {
+        background: #eaf2ff;
+        padding: clamp(80px, 10vw, 140px) 0;
+      }
+      .works .wrap {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 40px;
+      }
+      .works h2 {
+        font-size: clamp(30px, 3.4vw, 46px);
+      }
+      .works h3 {
+        font-weight: 500;
+        font-size: 16px;
+        color: var(--soft);
+        margin-bottom: 12px;
+      }
+      .works p {
+        font-size: 23px;
+        letter-spacing: -0.02em;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+      .end {
+        position: relative;
+        background: linear-gradient(#1f5eff, #5d95ff 55%, #ffd9c2);
+        color: #fff;
+        padding: clamp(100px, 14vw, 200px) 0 40px;
+        text-align: center;
+      }
+      .end h2 {
+        font-size: clamp(44px, 7.4vw, 108px);
+        max-width: 9em;
+        margin: 0 auto 34px;
+      }
+      .end .row {
+        justify-content: center;
+      }
+      .end small {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 28px;
+        margin-top: clamp(80px, 11vw, 150px);
+        font-size: 15px;
+        color: var(--ink);
+      }
+      @media (max-width: 800px) {
+        nav a:not(.btn) {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .works .wrap {
+          grid-template-columns: 1fr;
+        }
+        .app {
+          width: 380px;
+          height: 600px;
+          margin: -300px 0 0 -190px;
+          grid-template: 56px 1fr 300px/1fr;
+        }
+        .app header {
+          grid-column: 1;
+          padding: 0 16px;
+          font-size: 15px;
+        }
+        .app header span {
+          display: none;
+        }
+        .side {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          padding: 16px;
+          gap: 8px;
+        }
+        .side .state {
+          font-size: 20px;
+        }
+        #wave {
+          height: 44px;
+        }
+        .out {
+          padding: 14px;
+        }
+        .out strong {
+          font-size: 18px;
+          margin-bottom: 6px;
+        }
+        .talk {
+          padding: 14px;
+        }
+        .msg {
+          font-size: 14px;
+        }
+        .intro p {
+          font-size: 16px;
+          margin: 14px auto 18px;
+        }
+        .cap span {
+          margin: 0 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .msg {
+          animation: none;
+        }
+        .tile,
+        .tile span,
+        .out,
+        .btn,
+        nav {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Primary">
+      <div class="wrap">
+        <b
+          ><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M5 5h14c8.84 0 16 6.72 16 15S27.84 35 19 35H5V17h13a3 3 0 0 1 0 6h-6v5h7c4.97 0 9-3.58 9-8s-4.03-8-9-8H5Z"
+            /></svg
+          >DentaBill</b
+        ><a href="#stage">How it works</a><a href="#works">Coverage</a
+        ><a class="btn" href="#end">Get started free</a>
+      </div>
+    </nav>
+    <main>
+      <section class="stage" id="stage">
+        <div class="pin">
+          <canvas id="sky" aria-hidden="true"></canvas>
+          <div class="intro wrap" style="left: 0; right: 0">
+            <h1>AI that calls dental insurance for you</h1>
+            <p>
+              It works the phone menu, waits on hold, talks to the representative and gives your
+              billing team the next step.
+            </p>
+            <div class="row">
+              <a class="btn" href="#end">Get started free</a
+              ><button class="btn play" data-play aria-pressed="false">
+                <span>Hear it make a call</span>
+              </button>
+            </div>
+          </div>
+          <div class="cam">
+            <div class="app" id="app">
+              <header>
+                <i class="dot"></i>Call to Delta Dental <span>Claim DEMO1042</span
+                ><time id="time">0:00</time>
+              </header>
+              <div class="talk" id="talk"></div>
+              <div class="side">
+                <p class="state" id="state">Calling</p>
+                <canvas id="wave" aria-hidden="true"></canvas>
+                <div class="out wait" id="out">
+                  <p>Next step</p>
+                  <strong>Follow up in 10 business days</strong>
+                  <p>Pending review. Reference SIM-2026-1042.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap"><span>It listens to the menu and presses the right keys.</span></div>
+          <div class="cap"><span>It waits on hold for as long as it takes.</span></div>
+          <div class="cap"><span>You get the status, the reference and the next step.</span></div>
+        </div>
+      </section>
+      <section class="many" id="many">
+        <div class="wrap">
+          <h2>Work the whole list at once.</h2>
+          <p>
+            Upload your open claims and start the calls. Answers come back while your team is with
+            patients.
+          </p>
+          <div class="grid" id="grid"></div>
+          <p class="fine">Illustration with made-up claims.</p>
+        </div>
+      </section>
+      <section class="works" id="works">
+        <div class="wrap">
+          <h2>Built for the tools and payers you have.</h2>
+          <div>
+            <h3>Calls about claim status</h3>
+            <p>Delta Dental PPO<br />Cigna Dental<br />MetLife Dental</p>
+          </div>
+          <div>
+            <h3>Reads CSV exports from</h3>
+            <p>Dentrix<br />Eaglesoft<br />Open Dental</p>
+          </div>
+        </div>
+      </section>
+      <section class="end" id="end">
+        <div class="wrap">
+          <h2>Let DentaBill make the next call</h2>
+          <div class="row">
+            <a class="btn" href="#end">Get started free</a
+            ><a class="btn play" style="color: #fff" href="#end">Book a demo</a>
+          </div>
+          <small
+            ><span>Free for practices</span><span>No credit card</span
+            ><span>BAA available on request</span
+            ><span>The call and claim shown here are synthetic.</span></small
+          >
+        </div>
+      </section>
+    </main>
+    <script src="core.js"></script>
+    <script>
+      {
+        /* Sky: one full-screen fragment shader, no library. */
+        let sky = null;
+        const cv = $('#sky'),
+          g = cv.getContext('webgl', { antialias: false });
+        if (g) {
+          const sh = (t, s) => {
+              const o = g.createShader(t);
+              g.shaderSource(o, s);
+              g.compileShader(o);
+              if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(o));
+              return o;
+            },
+            P = g.createProgram();
+          g.attachShader(
+            P,
+            sh(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'),
+          );
+          g.attachShader(
+            P,
+            sh(
+              g.FRAGMENT_SHADER,
+              `precision highp float;uniform vec2 r,m;uniform float t,l,p;
+  float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5);}
+  float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float f(vec2 a){float s=0.,k=.5;for(int i=0;i<5;i++){s+=k*n(a);a=mat2(1.6,1.2,-1.2,1.6)*a+3.1;k*=.5;}return s;}
+  void main(){vec2 u=gl_FragCoord.xy/r,q=u*vec2(r.x/r.y,1.);q+=(m-.5)*.12;
+  vec2 w=vec2(f(q*1.3+vec2(t*.03,t*.015)),f(q*1.3+vec2(5.2,1.3-t*.02)));float c=f(q*vec2(1.5,2.3)+w*1.9+vec2(t*.018,-p*.7));
+  float y=u.y+(w.x-.5)*.35;
+  vec3 k=mix(vec3(1.,.84,.74),vec3(.62,.8,1.),smoothstep(-.05,.42,y));k=mix(k,vec3(.2,.44,.98),smoothstep(.3,.72,y));k=mix(k,vec3(.08,.27,.86),smoothstep(.72,1.15,y));
+  float cl=smoothstep(.5,.86,c+(.42-u.y)*.38);k=mix(k,vec3(1.,.97,.95),cl*.86);
+  k+=l*.05*smoothstep(.7,.0,length(u-vec2(.5,.35)));k+=(h(gl_FragCoord.xy+t)-.5)*.018;gl_FragColor=vec4(k,1.);}`,
+            ),
+          );
+          g.linkProgram(P);
+          g.useProgram(P);
+          g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+          g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+          g.enableVertexAttribArray(0);
+          g.bindAttribLocation(P, 0, 'a');
+          g.vertexAttribPointer(g.getAttribLocation(P, 'a'), 2, g.FLOAT, false, 0, 0);
+          const U = (k) => g.getUniformLocation(P, k),
+            R = U('r'),
+            T = U('t'),
+            L = U('l'),
+            M = U('m'),
+            S = U('p');
+          let mx = 0.5,
+            my = 0.5,
+            sx = 0.5,
+            sy = 0.5;
+          addEventListener('pointermove', (e) => {
+            mx = e.clientX / innerWidth;
+            my = 1 - e.clientY / innerHeight;
+          });
+          sky = (now, l, p) => {
+            const w = Math.round(cv.clientWidth * 0.6),
+              q = Math.round(cv.clientHeight * 0.6);
+            if (cv.width !== w || cv.height !== q) {
+              cv.width = w;
+              cv.height = q;
+              g.viewport(0, 0, w, q);
+            }
+            sx = mix(sx, mx, 0.04);
+            sy = mix(sy, my, 0.04);
+            g.uniform2f(R, w, q);
+            g.uniform2f(M, sx, sy);
+            g.uniform1f(T, still ? 20 : now + 20);
+            g.uniform1f(L, l);
+            g.uniform1f(S, p);
+            g.drawArrays(g.TRIANGLES, 0, 3);
+          };
+        }
+        const fit = (c) => {
+          const d = Math.min(devicePixelRatio, 2),
+            w = Math.round(c.clientWidth * d),
+            h = Math.round(c.clientHeight * d);
+          if (c.width !== w || c.height !== h) {
+            c.width = w;
+            c.height = h;
+          }
+          return c.getContext('2d');
+        };
+        const bars = (c, n, color, f) => {
+          const x = fit(c),
+            w = c.width / n;
+          x.clearRect(0, 0, c.width, c.height);
+          x.fillStyle = color;
+          for (let i = 0; i < n; i++) {
+            const h = Math.max(w * 0.42, f(i) * c.height);
+            x.beginPath();
+            x.roundRect(i * w + w * 0.26, (c.height - h) / 2, w * 0.48, h, w * 0.24);
+            x.fill();
+          }
+        };
+        const claims = [
+          ['Delta Dental', 'Crown'],
+          ['Cigna Dental', 'Root planing'],
+          ['MetLife Dental', 'Root canal'],
+          ['Delta Dental', 'Cleaning'],
+          ['Cigna Dental', 'Filling'],
+          ['MetLife Dental', 'Extraction'],
+          ['Delta Dental', 'Implant'],
+          ['Cigna Dental', 'Bridge'],
+        ];
+        const ends = [
+          'Paid',
+          'Pending review',
+          'Needs an X-ray',
+          'Paid',
+          'Paid',
+          'Pending review',
+          'Needs a narrative',
+          'Paid',
+        ];
+        $('#grid').innerHTML = claims
+          .map(([a, b]) => `<div class="tile"><b>${a}</b><span>${b}</span><canvas></canvas></div>`)
+          .join('');
+        const tiles = [...document.querySelectorAll('.tile')],
+          caps = [...document.querySelectorAll('.cap')],
+          stage = $('#stage'),
+          app = $('#app'),
+          talk = $('#talk'),
+          intro = $('.intro'),
+          nav = $('nav'),
+          many = $('#many');
+        let shown = -2,
+          p = 0,
+          start = 0;
+        const say = (i) => {
+          if (i < shown) talk.textContent = '';
+          for (let k = Math.max(0, i < shown ? 0 : shown + 1); k <= i; k++) {
+            const c = CUES[k],
+              e = document.createElement('div'),
+              s = document.createElement('small');
+            e.className = 'msg ' + c.who;
+            if (c.who !== 'key' && c.who !== 'hold') {
+              s.textContent = NAMES[c.who];
+              e.append(s);
+            }
+            e.append(c.text);
+            talk.append(e);
+          }
+          while (talk.children.length > (innerWidth <= 800 ? 3 : 7)) talk.firstChild.remove();
+          shown = i;
+          const w = CUES[i]?.who;
+          $('#state').textContent =
+            w === 'hold'
+              ? 'On hold'
+              : i >= 8
+                ? 'Talking with Marcus'
+                : i < 0
+                  ? 'Calling'
+                  : 'Working through the menu';
+          $('#out').classList.toggle('wait', i < 10);
+        };
+        loop((now, dt) => {
+          const raw = progress(stage),
+            box = stage.getBoundingClientRect();
+          p = still ? raw : mix(p, raw, 1 - Math.pow(0.0015, dt));
+          nav.classList.toggle('on', box.bottom < 80 || (raw > 0.2 && box.bottom > innerHeight));
+          /* While someone scrolls the story without sound, the scroll position picks the moment of the call. */
+          if (!call.sound && !still && raw > 0.2 && box.bottom > 0) {
+            const want =
+              raw < 0.42
+                ? mix(1, 14, ease(0.2, 0.42, raw))
+                : raw < 0.66
+                  ? mix(15.3, 17.7, ease(0.44, 0.66, raw))
+                  : mix(18, 35, ease(0.67, 0.9, raw));
+            call.t = want;
+          }
+          const L = level(call.t),
+            i = call.t > LENGTH ? -1 : cueAt(call.t);
+          if (i !== shown) say(i);
+          $('#time').textContent = clock(call.t);
+          if (box.bottom > 0) {
+            sky?.(now, L, p);
+            const slim = innerWidth <= 800,
+              W = slim ? 380 : 1080,
+              H = slim ? 600 : 640,
+              full = Math.min(1, (innerWidth - 32) / W, (innerHeight - 230) / H);
+            const a = ease(0.02, 0.2, p),
+              k1 = slim ? 0 : ease(0.22, 0.32, p) * (1 - ease(0.4, 0.46, p)),
+              k2 = slim ? 0 : ease(0.44, 0.52, p) * (1 - ease(0.62, 0.68, p)),
+              k3 = slim ? 0 : ease(0.76, 0.86, p);
+            const s = full * (mix(0.94, 1, a) + k1 * 0.16 + k2 * 0.2 + k3 * 0.14),
+              x = (k1 * 0.06 - k2 * 0.08 - k3 * 0.05) * W * full,
+              y =
+                mix(innerHeight * (slim ? 0.66 : 0.49), 0, a) +
+                (k1 * 0.05 + k2 * 0.1 + k3 * 0.03) * H * full -
+                ease(0, 0.2, p) * 8;
+            app.style.transform = `translate3d(${x}px,${y}px,0) rotateX(${mix(28, 0, a)}deg) rotateY(${k1 * 7 - k2 * 8 - k3 * 6}deg) scale(${s})`;
+            intro.style.opacity = 1 - ease(0.02, 0.1, p);
+            intro.style.transform = `translateY(${-p * 500}px)`;
+            intro.style.visibility = p > 0.11 ? 'hidden' : 'visible';
+            [
+              [0.24, 0.42],
+              [0.46, 0.64],
+              [0.76, 1.1],
+            ].forEach(([a, b], i) => {
+              caps[i].style.opacity = ease(a, a + 0.04, p) * (1 - ease(b, b + 0.03, p));
+            });
+            bars(
+              $('#wave'),
+              44,
+              '#1f5eff',
+              (k) =>
+                level(Math.max(0, call.t - Math.abs(k - 22) * 0.04)) *
+                (0.35 + 0.65 * Math.abs(Math.sin(k * 1.9 + now * 2.4))) *
+                (1 - Math.abs(k - 22) / 30) *
+                0.95,
+            );
+          }
+          const mb = many.getBoundingClientRect();
+          if (mb.top < innerHeight * 0.6 && mb.bottom > 0) {
+            start ||= now;
+            const c = (now - start) % 16;
+            tiles.forEach((t, i) => {
+              const end = 2.2 + ((i * 5) % 8) * 1.1,
+                d = still || c > end;
+              if (t.classList.contains('done') !== d || !t.dataset.k) {
+                t.dataset.k = 1;
+                t.classList.toggle('done', d);
+                t.querySelector('span').textContent = d ? ends[i] : claims[i][1] + ', calling';
+              }
+              bars(t.querySelector('canvas'), 34, d ? '#ffffff99' : '#1f5eff', (k) =>
+                d
+                  ? 0.05
+                  : level((now * 1.0 + i * 4.3 + k * 0.03) % LENGTH) *
+                    (0.3 + 0.7 * Math.abs(Math.sin(k * 2.3 + i + now * 3))),
+              );
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

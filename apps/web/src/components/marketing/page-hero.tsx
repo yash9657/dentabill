@@ -6,7 +6,7 @@ export interface PageHeroProps {
   readonly aside?: React.ReactNode;
 }
 
-/** Yellow title band shared by every public page below the home page. */
+/** Pale sky title band shared by every public page below the home page. */
 export function PageHero({ title, children, aside }: PageHeroProps): React.ReactElement {
   return (
     <section className="page-hero">

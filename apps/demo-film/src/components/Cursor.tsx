@@ -75,7 +75,7 @@ export function Cursor({
             width: 52,
             height: 52,
             borderRadius: 999,
-            border: '3px solid rgba(27,26,23,0.55)',
+            border: '3px solid rgba(12,26,51,0.55)',
             transform: `scale(${0.3 + (click / 14) * 1.2})`,
             opacity: 1 - click / 14,
           }}

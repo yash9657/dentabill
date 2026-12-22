@@ -1,12 +1,14 @@
 # Session Context
 
-_Last updated: 2026-12-22 (new visual identity, ADR-088)._
+_Last updated: 2026-12-22 (live-call landing, ADR-089)._
 
-## 2026-12-22: phone-directory identity and landing revamp (ADR-088)
+## 2026-12-22: live-call landing and sky palette (ADR-089)
 
-Branch `feat/marketing-revamp`, cut from `origin/main`. New palette, display face, home page, inner
-public pages, sign-in panel, logos and re-rendered film. Codex's uncommitted W0 work in the main
-checkout was not touched. Next: owner reviews the preview, then merges and deploys.
+Branch `design/landing-v2`, cut from `origin/main`. Replaces the rejected yellow and Besley identity
+(ADR-088) across the public pages, sign-in, dashboard tokens, logos and film. It also carries the
+browser-test fixes from PR #139. Codex's uncommitted W0 work in the main checkout was not touched.
+Next: owner reviews the preview, then merges and deploys. The Linux landing screenshot must be
+retaken from a CI run.
 
 Open question for the owner: the FAQ and security pages mention Professional and Enterprise tiers
 although the product is free, and list Anthropic for summaries although the README says Fireworks.

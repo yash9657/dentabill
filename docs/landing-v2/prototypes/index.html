@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DentaBill landing directions</title>
+    <meta
+      name="claude:search"
+      content="Three working landing page prototypes for DentaBill, an AI service that phones dental insurers. A person switches between them, scrolls each one and presses play to hear a synthetic demo call. One has a coral silk ribbon in 3D, one has blue particles that change shape, and one shows a live call window over a painted sky. Also known as design options or homepage mockups."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        color: #17181c;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      .bar {
+        display: flex;
+        gap: 6px;
+        padding: 8px 12px;
+        overflow-x: auto;
+        border-bottom: 1px solid #dcdde2;
+        flex: none;
+      }
+      button {
+        flex: none;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 10px;
+        background: none;
+        font:
+          500 15px system-ui,
+          sans-serif;
+        color: #55575f;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: #17181c;
+        color: #fff;
+      }
+      button:focus-visible {
+        outline: 3px solid #6aa2ff;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        min-height: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="group" aria-label="Choose a direction">
+      <button data-f="live" aria-pressed="true">Live call</button
+      ><button data-f="silk" aria-pressed="false">Silk</button
+      ><button data-f="points" aria-pressed="false">Points</button>
+    </div>
+    <iframe id="f" src="live.html" title="Prototype" allow="autoplay"></iframe>
+    <script>
+      {
+        const b = [...document.querySelectorAll('button')],
+          f = document.getElementById('f');
+        const pages = new Map([
+          ['live', 'live.html'],
+          ['silk', 'silk.html'],
+          ['points', 'points.html'],
+        ]);
+        const show = (n) => {
+          const page = pages.get(n) ?? 'live.html';
+          b.forEach((x) => x.setAttribute('aria-pressed', pages.get(x.dataset.f) === page));
+          f.src = page;
+        };
+        b.forEach((x) =>
+          x.addEventListener('click', () => {
+            history.replaceState(null, '', '#' + x.dataset.f);
+            show(x.dataset.f);
+          }),
+        );
+        addEventListener('hashchange', () => show(location.hash.slice(1)));
+        if (location.hash.length > 1) show(location.hash.slice(1));
+      }
+    </script>
+  </body>
+</html>

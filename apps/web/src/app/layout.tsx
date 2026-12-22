@@ -1,7 +1,7 @@
 import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Besley, Geist_Mono, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import * as React from 'react';
 
 import { Providers } from '../components/providers.js';
@@ -12,35 +12,23 @@ import { getServerRequestId, REQUEST_ID_META_NAME } from '../lib/observability/r
  * Root layout for every route in `apps/web` — both the unauthenticated
  * marketing site and the authenticated `/dashboard` shell.
  *
- * **Fonts.** next/font/google self-hosts the woff2 files (no third-party
- * runtime fetch — relevant for both performance and our CSP, which will
- * not list fonts.gstatic.com once P2-T6 lands). `display: 'swap'` shows
- * fallback text immediately instead of waiting for the variable font,
- * keeping LCP under the 2.5s budget from ADR-020.
- *
- * Inter covers body and working UI at 400/500/600/700. Besley, a
- * Clarendon slab, supplies marketing headings from its variable file. Geist Mono is
- * reserved for code and technical identifiers. All fonts are self-hosted by
- * next/font and exposed through CSS variables on <html>.
+ * **Fonts.** Geist and Geist Mono are vendored in `src/fonts` (OFL) and
+ * served through next/font/local, so a build never depends on reaching
+ * Google Fonts. `display: 'swap'` shows fallback text immediately.
  */
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+const geist = localFont({
+  src: '../fonts/geist-latin.woff2',
+  variable: '--font-geist',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '100 900',
 });
 
-const besley = Besley({
-  subsets: ['latin'],
-  variable: '--font-besley',
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
+const geistMono = localFont({
+  src: '../fonts/geist-mono-latin.woff2',
   variable: '--font-geist-mono',
   display: 'swap',
-  weight: ['400', '500'],
+  weight: '100 900',
+  preload: false,
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
@@ -100,12 +88,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * The mobile browser chrome matches the white marketing header.
+ * The mobile browser chrome continues the sky behind the home page.
  */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: '#1f5eff',
   colorScheme: 'light',
 };
 
@@ -116,11 +104,7 @@ export default async function RootLayout({
 }): Promise<React.ReactElement> {
   const requestId = await getServerRequestId();
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${besley.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         {/*
          * Embed the per-request id so client-side code can read it via

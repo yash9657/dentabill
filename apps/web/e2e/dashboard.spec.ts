@@ -35,10 +35,10 @@ test.describe('dashboard shell (P2-T32)', () => {
     await expect(page.getByRole('heading', { level: 1, name: /welcome back/i })).toBeVisible();
     await expect(page.getByRole('region', { name: /headline metrics/i })).toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 2, name: /nothing in the queue yet/i }),
+      page.getByRole('heading', { level: 3, name: /nothing in the queue yet/i }),
     ).toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 2, name: /no payer calls yet/i }),
+      page.getByRole('heading', { level: 3, name: /no payer calls yet/i }),
     ).toBeVisible();
 
     const axeResults = await makeAxeBuilder().analyze();

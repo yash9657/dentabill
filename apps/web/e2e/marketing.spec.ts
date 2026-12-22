@@ -26,7 +26,7 @@ const MARKETING_ROUTES: readonly {
   readonly h1Match: RegExp;
   readonly title: string;
 }[] = [
-  { path: '/', h1Match: /we’ll hold/i, title: 'Landing' },
+  { path: '/', h1Match: /calls dental insurance for you/i, title: 'Landing' },
   { path: '/about', h1Match: /built for the people behind the practice/i, title: 'About' },
   { path: '/pricing', h1Match: /free for practices/i, title: 'Pricing' },
   { path: '/security', h1Match: /patient data, handled with care/i, title: 'Security' },
@@ -48,6 +48,9 @@ test.describe.parallel('marketing site (P2-T27)', () => {
       expect(response?.status(), `${route.path} returns 200`).toBe(200);
 
       await expect(page.getByRole('heading', { level: 1 })).toContainText(route.h1Match);
+
+      const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+      expect(bodyFont, `${route.path} sets body text in Geist`).toMatch(/^"?geist/i);
 
       const ogTitle = await page
         .locator('head meta[property="og:title"]')

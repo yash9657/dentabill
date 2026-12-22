@@ -218,7 +218,8 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe + visual)
-    runs-on: ubuntu-latest
+    # Playwright 1.59 has no Chromium build for Ubuntu 26.04, which ubuntu-latest now uses.
+    runs-on: ubuntu-24.04
     needs: [quality, changes]
     if: needs.changes.outputs.web == 'true'
     timeout-minutes: 25

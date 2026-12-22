@@ -101,6 +101,8 @@ test.describe('landing page (Phase 2 scaffold)', () => {
  */
 test.describe('visual regression (Phase 2 scaffold)', () => {
   test('landing page snapshot', async ({ page }) => {
+    // The sky and the call window hold still under reduced motion.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     // Wait for fonts to settle so the comparison is deterministic.
     await page.evaluate(() => document.fonts.ready);

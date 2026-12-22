@@ -20,10 +20,10 @@ export function ClosingBand({
         <div>
           <p>{children}</p>
           <div className="action-row">
-            <Pill href="/contact" size="lg" withArrow>
+            <Pill href="/contact" size="lg" className="bg-black hover:bg-black/85">
               {contactLabel}
             </Pill>
-            <Pill href="/sign-up" variant="whiteShadow" size="lg">
+            <Pill href="/sign-up" variant="whiteShadow" size="lg" className="border-white">
               Get started free
             </Pill>
           </div>

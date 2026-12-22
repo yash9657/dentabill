@@ -29,8 +29,8 @@ export function Poster(): React.ReactElement {
         <h1
           style={{
             fontFamily: FONT_DISPLAY,
-            fontWeight: 600,
-            fontSize: 84,
+            fontWeight: 500,
+            fontSize: 92,
             lineHeight: 1.02,
             letterSpacing: '-0.025em',
             color: C.inkInverse,
@@ -45,7 +45,7 @@ export function Poster(): React.ReactElement {
           style={{
             fontSize: 34,
             lineHeight: 1.4,
-            color: 'rgba(255,248,225,0.78)',
+            color: 'rgba(255,255,255,0.78)',
             margin: '36px 0 0',
           }}
         >
@@ -63,7 +63,7 @@ export function Poster(): React.ReactElement {
             color: C.brandDeep,
             fontSize: 32,
             fontWeight: 650,
-            boxShadow: '0 20px 60px rgba(255,200,31,0.35)',
+            boxShadow: '0 20px 60px rgba(10,42,107,0.35)',
           }}
         >
           <span
@@ -191,7 +191,7 @@ export function Poster(): React.ReactElement {
           right: 40,
           bottom: 30,
           fontSize: 18,
-          color: 'rgba(255,248,225,0.6)',
+          color: 'rgba(255,255,255,0.6)',
         }}
       >
         Synthetic data · simulated call

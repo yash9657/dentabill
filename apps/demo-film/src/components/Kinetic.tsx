@@ -24,17 +24,17 @@ export function Kinetic({
   start,
   stagger = 3,
   size: nominalSize = 96,
-  color = '#1b1a17',
+  color = '#0c1a33',
   font = FONT_DISPLAY,
-  weight = 600,
+  weight = 500,
   accent,
   exitAt,
   align = 'center',
   letterSpacing = '-0.03em',
 }: KineticProps): React.ReactElement {
   const frame = useCurrentFrame();
-  // Besley runs wide, so display type is set a little smaller than its nominal size.
-  const size = font === FONT_DISPLAY ? nominalSize * 0.84 : nominalSize;
+  // Geist runs wide, so display type is set a little smaller than its nominal size.
+  const size = font === FONT_DISPLAY ? nominalSize * 0.92 : nominalSize;
   const words = text.split(' ');
   const exit =
     exitAt === undefined

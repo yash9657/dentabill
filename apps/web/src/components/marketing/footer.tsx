@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Wordmark } from './wordmark.js';
 
 /**
- * Marketing footer. Multi-column links and a copyright row on the ink
+ * Marketing footer. Multi-column links and a copyright row on the navy
  * surface; `.marketing-footer` in globals.css sets the light text.
  *
  * The link map below is the canonical source for the footer columns;
@@ -55,7 +55,7 @@ export function MarketingFooter(): React.ReactElement {
       <div className="page-container grid gap-12 py-16 lg:grid-cols-[1.5fr_2fr_1fr] lg:gap-16">
         <div className="space-y-4">
           <Link href="/" aria-label="DentaBill home" className="rounded-sm">
-            <Wordmark size="lg" className="text-highlight" />
+            <Wordmark size="lg" className="text-white" />
           </Link>
           <p className="text-caption max-w-sm text-balance">
             AI voice agents that call dental insurance payers, navigate IVRs, and return structured

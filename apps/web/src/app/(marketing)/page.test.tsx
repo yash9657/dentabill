@@ -1,12 +1,18 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import HomePage from './page.js';
 
 describe('HomePage', () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  });
   it('explains the product and exposes the main calls to action', () => {
     render(<HomePage />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('We’ll hold.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'AI that calls dental insurance for you',
+    );
     for (const link of screen.getAllByRole('link', { name: 'Get started free' }))
       expect(link).toHaveAttribute('href', '/sign-up');
     expect(screen.getByRole('link', { name: 'Book a demo' })).toHaveAttribute('href', '/contact');
@@ -50,13 +56,16 @@ describe('HomePage', () => {
     expect(video).toHaveTextContent('Your browser cannot play this video.');
     expect(video.querySelector('a[download]')).toBeNull();
   });
-  it('shows import, call, and review as three concrete steps', () => {
+  it('names the supported payers and practice systems', () => {
     render(<HomePage />);
     for (const name of [
-      'Bring your open claims.',
-      'Let us make the call.',
-      'Know what happens next.',
+      'Delta Dental PPO',
+      'Cigna Dental',
+      'MetLife Dental',
+      'Dentrix',
+      'Eaglesoft',
+      'Open Dental',
     ])
-      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+      expect(screen.getAllByText(name).length).toBeGreaterThan(0);
   });
 });

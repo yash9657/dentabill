@@ -31,7 +31,7 @@ import { expect, test } from './fixtures.js';
  * surface area testable from CI.
  */
 test.describe('auth flow navigation (P2-T31)', () => {
-  test('marketing header CTAs route to /sign-in and /contact', async ({ page }) => {
+  test('marketing header CTAs route to /sign-in and /sign-up', async ({ page }) => {
     await page.goto('/');
 
     const header = page.getByRole('banner');
@@ -39,11 +39,9 @@ test.describe('auth flow navigation (P2-T31)', () => {
       'href',
       '/sign-in',
     );
-    // Self-serve sign-up is closed; the lead path is now "Request access"
-    // → /contact, where prospects request a Clerk invitation.
     await expect(header.getByRole('link', { name: /get started free/i }).first()).toHaveAttribute(
       'href',
-      '/contact',
+      '/sign-up',
     );
 
     await header.getByRole('link', { name: /^sign in$/i }).click();
@@ -77,7 +75,7 @@ test.describe('auth flow navigation (P2-T31)', () => {
   });
 
   test('/dashboard/* breadcrumb trail matches the navigated route', async ({ page }) => {
-    await page.goto('/dashboard/settings/billing');
+    await page.goto('/dashboard/settings/usage');
     const breadcrumb = page.getByRole('navigation', { name: /breadcrumb/i });
     await expect(breadcrumb.getByRole('link', { name: /^dashboard$/i })).toHaveAttribute(
       'href',
@@ -87,7 +85,7 @@ test.describe('auth flow navigation (P2-T31)', () => {
       'href',
       '/dashboard/settings',
     );
-    await expect(breadcrumb.getByText(/^billing$/i)).toHaveAttribute('aria-current', 'page');
+    await expect(breadcrumb.getByText(/^usage$/i)).toHaveAttribute('aria-current', 'page');
   });
 
   test('robots.txt disallows /dashboard, /sign-in, /sign-up, /onboarding', async ({ page }) => {

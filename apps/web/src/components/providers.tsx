@@ -36,7 +36,7 @@ const CLERK_APPEARANCE = {
     colorInputText: tokens.color.black,
     colorNeutral: tokens.color.black,
     borderRadius: tokens.radius.standard,
-    fontFamily: 'var(--font-inter), Inter, system-ui, sans-serif',
+    fontFamily: 'var(--font-geist), system-ui, sans-serif',
   },
   elements: {
     formButtonPrimary:

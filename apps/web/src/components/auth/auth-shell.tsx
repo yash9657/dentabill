@@ -18,7 +18,7 @@ export function AuthShell({
     <main className="auth-layout">
       <aside className="auth-story">
         <Link href="/" aria-label="DentaBill home">
-          <Wordmark />
+          <Wordmark className="text-white" />
         </Link>
         <div>
           <h2>

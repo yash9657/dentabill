@@ -28,6 +28,7 @@
 ## Motion
 
 - Framer Motion only. Subtle (≤200ms). Respect `prefers-reduced-motion`.
+- Exception: the home page's live-call scene (ADR-089). It may use WebGL and scroll-linked motion.
 
 ## Accessibility (non-negotiable)
 

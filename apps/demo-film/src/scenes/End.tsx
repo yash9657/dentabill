@@ -88,7 +88,7 @@ export function EndScene(): React.ReactElement {
           textAlign: 'center',
           fontFamily: FONT_BODY,
           fontSize: 18,
-          color: 'rgba(255,248,225,0.6)',
+          color: 'rgba(255,255,255,0.6)',
           opacity: ramp(f, 60, 75),
         }}
       >
