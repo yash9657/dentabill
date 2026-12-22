@@ -257,6 +257,8 @@ and production gates remain open; this local demo does not close the full goal.
 
 ### Hard blockers for Phase 3 going live
 
+- [ ] **Turn on contact email**: verify a sending domain in Resend, then set `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` on the web project (ADR-090).
+- [ ] **Move Clerk to a production instance** with its DNS records and new keys (ADR-090).
 - [ ] **Sign the Retell BAA** before any real outbound call. ADR-040 makes this load-bearing — Retell holds PHI in their recordings under their BAA, and we never copy audio out. No BAA → no production traffic.
 - [ ] **Provision real Retell credentials** in the prod env: `RETELL_API_KEY` (live adapter), `RETELL_WEBHOOK_SECRET` (≥16 chars, used by HMAC verify). Until both land in the prod env, the call-worker is `FakeRetell`-only and the webhook will reject every signature in constant time.
 - [ ] **Provision a Retell outbound number + provider NPI** for each org. The handler reads `PayerConfig.providerNpi` first, falling back to `Organization.npi`; both must be populated for Phase 3 dialling to succeed.
