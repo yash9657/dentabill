@@ -21,6 +21,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   assertIsolatedPrismaMetadata,
+  isSchemaEngine,
   IsolatedDemoRuntimeError,
   prepareIsolatedDemoRuntime,
   type IsolatedDemoRuntime,
@@ -67,6 +68,25 @@ async function fakeProject(): Promise<string> {
 }
 
 describe('isolated demo runtime', () => {
+  it.each([
+    'schema-engine-darwin-arm64',
+    'schema-engine-windows.exe',
+    'schema-engine-debian-openssl-3.0.x',
+    'schema-engine-rhel-openssl-1.1.x',
+    'schema-engine-linux-arm64-openssl-3.0.x',
+  ])('recognizes the Prisma schema engine %s', (name) => {
+    expect(isSchemaEngine(name)).toBe(true);
+  });
+
+  it.each([
+    'schema-engine-debian-openssl-3.0.x.sha256',
+    'schema-engine-debian-openssl-3.0.x.gz',
+    'schema-engine-darwin-arm64.tmp123',
+    'libquery_engine-darwin-arm64.dylib.node',
+  ])('ignores %s', (name) => {
+    expect(isSchemaEngine(name)).toBe(false);
+  });
+
   it.each([{}, { rootEnvPath: null }, { rootEnvPath: null, schemaEnvPath: null }])(
     'accepts only recognized absent/null dotenv paths %#',
     (paths) => {
