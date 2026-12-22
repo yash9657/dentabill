@@ -49,6 +49,7 @@ interface Scene {
   aim: [number, number];
   still: boolean;
   sky: ((frame: SkyFrame) => void) | null;
+  skySize: string;
 }
 
 /** The home page story: a demo call plays in a window over a moving sky, and scrolling tells it. */
@@ -73,6 +74,7 @@ export function LiveCall({ title, lede, actions }: LiveCallProps): React.ReactEl
     aim: [0.5, 0.5],
     still: false,
     sky: null,
+    skySize: '',
   });
 
   React.useEffect(() => {
@@ -154,13 +156,21 @@ export function LiveCall({ title, lede, actions }: LiveCallProps): React.ReactEl
       mix(state.pointer[0], state.aim[0], 0.04),
       mix(state.pointer[1], state.aim[1], 0.04),
     ];
-    state.sky?.({
-      time: state.still ? 0 : seconds,
-      delta,
-      voice: state.still ? 0 : loudnessAt(time),
-      progress: p,
-      pointer: state.pointer,
-    });
+    if (state.still) {
+      const skySize = [innerWidth, innerHeight].join();
+      if (skySize !== state.skySize) {
+        state.skySize = skySize;
+        state.sky?.({ time: 0, delta: 0, voice: 0, progress: 0, pointer: state.pointer });
+      }
+    } else {
+      state.sky?.({
+        time: seconds,
+        delta,
+        voice: loudnessAt(time),
+        progress: p,
+        pointer: state.pointer,
+      });
+    }
 
     const phone = innerWidth <= PHONE_WIDTH;
     const width = frame.offsetWidth;

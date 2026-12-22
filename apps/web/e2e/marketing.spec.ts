@@ -49,6 +49,9 @@ test.describe.parallel('marketing site (P2-T27)', () => {
 
       await expect(page.getByRole('heading', { level: 1 })).toContainText(route.h1Match);
 
+      const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+      expect(bodyFont, `${route.path} sets body text in Geist`).toMatch(/^"?geist/i);
+
       const ogTitle = await page
         .locator('head meta[property="og:title"]')
         .first()
