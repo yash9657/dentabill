@@ -71,7 +71,6 @@ export function ScaleScene(): React.ReactElement {
         start={84}
         exitAt={160}
         accent={['patients']}
-        italic={['patients']}
       />
       <SyntheticBadge />
     </>

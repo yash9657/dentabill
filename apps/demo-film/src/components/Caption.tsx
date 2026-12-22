@@ -8,14 +8,12 @@ export function Caption({
   start,
   exitAt,
   accent,
-  italic,
   dark,
 }: {
   readonly text: string;
   readonly start: number;
   readonly exitAt?: number;
   readonly accent?: readonly string[];
-  readonly italic?: readonly string[];
   readonly dark?: boolean;
 }): React.ReactElement {
   return (
@@ -37,8 +35,7 @@ export function Caption({
         size={70}
         stagger={2}
         color={dark ? C.inkInverse : C.ink}
-        italicWords={italic}
-        accent={accent ? { words: accent, color: dark ? C.mint : C.brand } : undefined}
+        accent={accent ? { words: accent, color: dark ? C.highlight : C.brand } : undefined}
       />
     </div>
   );
@@ -54,7 +51,7 @@ export function TopVeil({ opacity = 1 }: { readonly opacity?: number }): React.R
         right: 0,
         top: 0,
         height: 230,
-        background: `linear-gradient(${C.cream} 55%, rgba(250,248,241,0))`,
+        background: `linear-gradient(${C.cream} 55%, rgba(255,255,255,0))`,
         zIndex: 30,
         opacity,
       }}

@@ -121,7 +121,7 @@ function PhoneTree({ f }: { readonly f: number }): React.ReactElement {
                   background: step.last ? C.brandSoft : C.white,
                   color: step.last ? C.brand : C.ink,
                   border: `1px solid ${step.last ? C.brandSoft : C.border}`,
-                  boxShadow: `0 0 0 ${(1 - Math.min(1, p)) * 10}px rgba(33,78,64,0.15)`,
+                  boxShadow: `0 0 0 ${(1 - Math.min(1, p)) * 10}px rgba(27,26,23,0.15)`,
                 }}
               >
                 <Icon size={18} color={C.brand} /> {step.label}
@@ -245,8 +245,8 @@ function Bubble({ item, f }: { readonly item: Item; readonly f: number }): React
             width: 34,
             height: 34,
             borderRadius: 99,
-            background: '#e9e4f5',
-            color: '#5b4a8a',
+            background: '#fff3c9',
+            color: '#5c4300',
             display: 'grid',
             placeItems: 'center',
             fontWeight: 700,
@@ -264,12 +264,12 @@ function Bubble({ item, f }: { readonly item: Item; readonly f: number }): React
           borderRadius: 18,
           borderBottomRightRadius: agent ? 6 : 18,
           borderBottomLeftRadius: agent ? 18 : 6,
-          background: agent ? C.brand : '#f2f4f0',
+          background: agent ? C.brand : '#f3f3f0',
           color: agent ? C.white : C.ink,
           border: 'none',
           fontSize: 17,
           lineHeight: 1.45,
-          boxShadow: '0 6px 16px -10px rgba(20,52,42,0.35)',
+          boxShadow: '0 6px 16px -10px rgba(15,14,12,0.35)',
         }}
       >
         <div style={{ fontSize: 13, fontWeight: 600, opacity: 0.75, marginBottom: 3 }}>
@@ -384,7 +384,13 @@ function LivePanel({ f }: { readonly f: number }): React.ReactElement {
         </span>
       </div>
       <div
-        style={{ fontFamily: FONT_DISPLAY, fontSize: 36, marginTop: 34, letterSpacing: '-0.02em' }}
+        style={{
+          fontFamily: FONT_DISPLAY,
+          fontWeight: 600,
+          fontSize: 28,
+          marginTop: 34,
+          letterSpacing: '-0.02em',
+        }}
       >
         {title}
       </div>
@@ -479,7 +485,8 @@ function SummaryPanel({ f }: { readonly f: number }): React.ReactElement {
         <div
           style={{
             fontFamily: FONT_DISPLAY,
-            fontSize: 31,
+            fontWeight: 600,
+            fontSize: 25,
             lineHeight: 1.12,
             marginTop: 6,
             letterSpacing: '-0.015em',
@@ -550,7 +557,7 @@ function RightPanel({ f }: { readonly f: number }): React.ReactElement {
         background: C.white,
         borderRadius: 18,
         border: `1px solid ${glow > 0 ? C.brand : C.borderSubtle}`,
-        boxShadow: `0 0 0 ${glow * 8}px rgba(33,78,64,${glow * 0.15})`,
+        boxShadow: `0 0 0 ${glow * 8}px rgba(27,26,23,${glow * 0.15})`,
         overflow: 'hidden',
       }}
     >
@@ -658,7 +665,6 @@ export function CallScene(): React.ReactElement {
         start={F('ivr5') + 2}
         exitAt={F('rep1') - 6}
         accent={['you', 'don’t']}
-        italic={['you']}
       />
       <Caption
         text="Then talks to the rep."

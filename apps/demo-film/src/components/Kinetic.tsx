@@ -12,7 +12,6 @@ interface KineticProps {
   readonly color?: string;
   readonly font?: string;
   readonly weight?: number;
-  readonly italicWords?: readonly string[];
   readonly accent?: { readonly words: readonly string[]; readonly color: string };
   readonly exitAt?: number;
   readonly align?: 'left' | 'center';
@@ -24,17 +23,18 @@ export function Kinetic({
   text,
   start,
   stagger = 3,
-  size = 96,
-  color = '#202e2b',
+  size: nominalSize = 96,
+  color = '#1b1a17',
   font = FONT_DISPLAY,
-  weight = 400,
-  italicWords = [],
+  weight = 600,
   accent,
   exitAt,
   align = 'center',
   letterSpacing = '-0.03em',
 }: KineticProps): React.ReactElement {
   const frame = useCurrentFrame();
+  // Besley runs wide, so display type is set a little smaller than its nominal size.
+  const size = font === FONT_DISPLAY ? nominalSize * 0.84 : nominalSize;
   const words = text.split(' ');
   const exit =
     exitAt === undefined
@@ -73,7 +73,6 @@ export function Kinetic({
               opacity: Math.min(1, p * 1.4),
               transform: `translateY(${(1 - p) * size * 0.45}px) scale(${0.92 + p * 0.08})`,
               filter: `blur(${(1 - Math.min(1, p)) * 12}px)`,
-              fontStyle: italicWords.includes(clean) ? 'italic' : 'normal',
               color: accent?.words.includes(clean) ? accent.color : undefined,
             }}
           >

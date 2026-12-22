@@ -1,35 +1,36 @@
 /* DentaBill tokens. Keep in sync with tokens.ts. */
 @theme {
   --spacing: 0.25rem;
-  --color-ink-inverse: #edf4eb;
-  --color-danger-soft: #faeeeb;
-  --color-danger: #ad453d;
-  --color-warning-soft: #fbf0dc;
-  --color-warning: #93621c;
-  --color-success-soft: #e9f3ec;
-  --color-success: #29734f;
-  --color-cream: #faf8f1;
-  --color-canvas: #f6f7f3;
-  --color-brand-soft: #e5eee7;
-  --color-brand-hover: #183c32;
-  --color-brand: #214e40;
+  --color-ink-inverse: #fff8e1;
+  --color-danger-soft: #fcebec;
+  --color-danger: #b4232f;
+  --color-warning-soft: #fdebdc;
+  --color-warning: #a04a00;
+  --color-success-soft: #e6f4ea;
+  --color-success: #1b7a43;
+  --color-cream: #ffffff;
+  --color-canvas: #f6f6f4;
+  --color-highlight: #ffc81f;
+  --color-brand-soft: #ffe9a3;
+  --color-brand-hover: #3a372f;
+  --color-brand: #1b1a17;
   --color-white: #ffffff;
-  --color-gray-light: #f2f4f0;
-  --color-gray-light-alt: #f7f8f5;
-  --color-warm-stone: #f1eee6;
-  --color-black: #202e2b;
+  --color-gray-light: #f3f3f0;
+  --color-gray-light-alt: #f9f9f7;
+  --color-warm-stone: #f3f3f1;
+  --color-black: #1b1a17;
 
-  --color-gray-dark: #4f605a;
-  --color-gray-warm: #617068;
+  --color-gray-dark: #4c4a44;
+  --color-gray-warm: #66635b;
 
-  --color-border-light: #d7ded6;
-  --color-border-subtle: #e7ebe4;
+  --color-border-light: #dad8d1;
+  --color-border-subtle: #eae9e4;
 
-  --color-status-active: #397666;
+  --color-status-active: #a86b00;
 
-  --color-ring-blue: #397666;
+  --color-ring-blue: #1b1a17;
 
-  --color-grid-cyan: #dfece4;
+  --color-grid-cyan: #fff3c9;
 
   --shadow-inset-border: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
   --shadow-inset-dark: rgba(0, 0, 0, 0.1) 0px 0px 0px 0.5px inset;
@@ -45,16 +46,16 @@
 
   --radius-minimal: 2px;
   --radius-subtle: 4px;
-  --radius-standard: 8px;
-  --radius-comfortable: 10px;
-  --radius-md: 12px;
-  --radius-card: 16px;
-  --radius-card-large: 16px;
-  --radius-section: 16px;
-  --radius-warm-button: 8px;
+  --radius-standard: 6px;
+  --radius-comfortable: 6px;
+  --radius-md: 6px;
+  --radius-card: 8px;
+  --radius-card-large: 8px;
+  --radius-section: 8px;
+  --radius-warm-button: 6px;
   --radius-pill: 9999px;
 
-  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-display: var(--font-besley), Georgia, serif;
   --font-body: var(--font-inter), Inter, system-ui, sans-serif;
   --font-mono:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

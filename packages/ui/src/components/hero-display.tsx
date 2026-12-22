@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn } from '../lib/utils.js';
 
 /**
- * Newsreader display heading at weight 400, using the fluid text-hero role.
+ * Besley display heading at weight 600, using the fluid text-hero role.
  * Defaults to h1; asChild composes another semantic heading when needed.
  */
 export interface HeroDisplayProps extends React.HTMLAttributes<HTMLHeadingElement> {
@@ -17,7 +17,7 @@ export const HeroDisplay = React.forwardRef<HTMLHeadingElement, HeroDisplayProps
     return (
       <Comp
         ref={ref}
-        className={cn('text-hero font-display text-balance font-normal text-black', className)}
+        className={cn('text-hero font-display text-balance font-semibold text-black', className)}
         {...props}
       />
     );

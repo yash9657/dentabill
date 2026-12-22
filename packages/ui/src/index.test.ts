@@ -68,7 +68,7 @@ describe('@dentabill/ui — design tokens', () => {
     });
 
     it('keeps the live status accent legible', () => {
-      expect(tokens.color.statusActive).toBe('#397666');
+      expect(tokens.color.statusActive).toBe('#a86b00');
     });
   });
 
@@ -122,9 +122,9 @@ describe('@dentabill/ui — design tokens', () => {
   });
 
   describe('typography', () => {
-    it('display weights support the editorial serif', () => {
-      expect(tokens.typography.weight.displayHero).toBe('400');
-      expect(tokens.typography.weight.display).toBe('400');
+    it('display weights suit the slab display face', () => {
+      expect(tokens.typography.weight.displayHero).toBe('600');
+      expect(tokens.typography.weight.display).toBe('600');
     });
 
     it('hero type scales fluidly between phone and desktop', () => {

@@ -1,5 +1,3 @@
-import { BrandMark } from '@dentabill/ui';
-import { Captions, FileText } from 'lucide-react';
 import * as React from 'react';
 
 const mediaPath = '/media/dentabill-demo';
@@ -8,10 +6,7 @@ export function ClaimDemo(): React.ReactElement {
   return (
     <section className="claim-demo" aria-labelledby="demo-video-heading">
       <header className="demo-topline">
-        <div className="demo-video-title">
-          <BrandMark size={22} />
-          <h2 id="demo-video-heading">Watch DentaBill make a call</h2>
-        </div>
+        <h2 id="demo-video-heading">Watch DentaBill make a call</h2>
         <span className="demo-label">67 seconds · synthetic demo</span>
       </header>
       <video
@@ -43,14 +38,8 @@ export function ClaimDemo(): React.ReactElement {
         <p id="demo-video-disclosure">
           Synthetic data. Simulated call and analysis; no payer was contacted.
         </p>
-        <span className="demo-caption-label">
-          <Captions size={16} aria-hidden /> English captions
-        </span>
-        <div className="demo-video-links">
-          <a href={`${mediaPath}/transcript.html`}>
-            <FileText size={16} aria-hidden /> Read transcript
-          </a>
-        </div>
+        <span>English captions</span>
+        <a href={`${mediaPath}/transcript.html`}>Read transcript</a>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { Pill } from '@dentabill/ui';
 import type { Metadata } from 'next';
 import * as React from 'react';
 
+import { PageHero } from '../../../components/marketing/page-hero.js';
 import { getAllPosts, type BlogPost } from '../../../lib/blog.js';
 
 export const metadata: Metadata = {
@@ -28,15 +29,14 @@ export default function BlogIndexPage(): React.ReactElement {
 
   return (
     <main id="main-content">
-      <section className="mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6 sm:pt-32 lg:px-8">
-        <h1 className="font-display mb-6 text-balance text-[40px] font-normal leading-[1.08] tracking-[-0.02em] text-black sm:text-[52px]">
-          {posts.length === 0 ? 'Notes on dental billing.' : 'Notes from the DentaBill team.'}
-        </h1>
-        <p className="text-body-large text-gray-dark max-w-2xl">
+      <PageHero
+        title={posts.length === 0 ? 'Notes on dental billing.' : 'Notes from the DentaBill team.'}
+      >
+        <p>
           When we have something concrete to say about dental billing automation, payer IVR drift,
           or the engineering choices behind DentaBill, it will appear here.
         </p>
-      </section>
+      </PageHero>
 
       {posts.length === 0 ? <EmptyState /> : <PostList posts={posts} />}
     </main>
@@ -45,28 +45,16 @@ export default function BlogIndexPage(): React.ReactElement {
 
 function EmptyState(): React.ReactElement {
   return (
-    <section
-      aria-labelledby="empty-blog-heading"
-      className="bg-gray-light border-border-subtle border-t"
-    >
-      <div className="mx-auto grid max-w-5xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="lg:col-span-5">
-          <h2
-            id="empty-blog-heading"
-            className="font-display text-section-heading mb-4 text-balance font-medium text-black"
-          >
-            Our first notes are on the way.
-          </h2>
-          <p className="text-body text-gray-dark max-w-md">
-            No posts yet. In the meantime, our FAQ covers how DentaBill works, supported payers, and
-            getting started.
-          </p>
-        </div>
-        <div className="lg:col-span-7">
-          <Pill href="/faq" variant="whiteShadow" withArrow>
-            Explore the FAQ
-          </Pill>
-        </div>
+    <section aria-labelledby="empty-blog-heading" className="page-container page-section split">
+      <h2 id="empty-blog-heading">Our first notes are on the way.</h2>
+      <div className="reading">
+        <p>
+          No posts yet. In the meantime, our FAQ covers how DentaBill works, supported payers, and
+          getting started.
+        </p>
+        <Pill href="/faq" variant="whiteShadow" withArrow>
+          Explore the FAQ
+        </Pill>
       </div>
     </section>
   );
@@ -78,25 +66,22 @@ interface PostListProps {
 
 function PostList({ posts }: PostListProps): React.ReactElement {
   return (
-    <section
-      aria-labelledby="post-list-heading"
-      className="bg-gray-light border-border-subtle border-t"
-    >
+    <section aria-labelledby="post-list-heading" className="page-container page-section">
       <h2 id="post-list-heading" className="sr-only">
         Posts
       </h2>
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <ul className="divide-border-subtle border-border-subtle divide-y border-y">
+      <div className="max-w-3xl">
+        <ul className="divide-brand border-brand divide-y border-y">
           {posts.map((post) => (
             <li key={post.slug}>
               <a
                 href={`/blog/${post.slug}`}
                 className="focus-visible:ring-ring-blue block py-8 hover:bg-white/40 focus-visible:rounded-md focus-visible:bg-white/40 focus-visible:outline-none focus-visible:ring-2"
               >
-                <p className="text-caption text-gray-warm mb-2 uppercase tracking-[0.14em]">
+                <p className="text-caption text-gray-warm mb-2">
                   {post.publishedAt} · {String(post.minutesToRead)} min
                 </p>
-                <h3 className="font-display text-card-heading mb-2 text-balance font-medium text-black">
+                <h3 className="font-display text-card-heading mb-2 text-balance font-semibold text-black">
                   {post.title}
                 </h3>
                 <p className="text-body text-gray-dark">{post.summary}</p>
