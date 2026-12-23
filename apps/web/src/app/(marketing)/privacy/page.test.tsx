@@ -31,20 +31,21 @@ describe('/privacy', () => {
     }
   });
 
-  it('exposes mailto links for privacy, legal, and security inquiries', () => {
-    render(<PrivacyPage />);
-    expect(screen.getAllByRole('link', { name: /privacy@dentabill.example/i })[0]).toHaveAttribute(
+  it('sends inquiries to the contact form, not to placeholder mailboxes', () => {
+    const { container } = render(<PrivacyPage />);
+    expect(screen.getAllByRole('link', { name: 'our contact form' })[0]).toHaveAttribute(
       'href',
-      'mailto:privacy@dentabill.example',
+      '/contact',
     );
-    expect(screen.getByRole('link', { name: /legal@dentabill.example/i })).toHaveAttribute(
-      'href',
-      'mailto:legal@dentabill.example',
-    );
-    expect(screen.getByRole('link', { name: /security@dentabill.example/i })).toHaveAttribute(
-      'href',
-      'mailto:security@dentabill.example',
-    );
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+  });
+
+  it('describes date-of-birth handling and deletion as they work today', () => {
+    const { container } = render(<PrivacyPage />);
+    expect(container).toHaveTextContent(/including patient dates of birth, is sent to our API/i);
+    expect(container).toHaveTextContent(/do not save the full date of birth in the claim record/i);
+    expect(container).toHaveTextContent(/to ask us to delete an organisation/i);
+    expect(container).not.toHaveTextContent(/before they leave|cannot leak|hard delete/i);
   });
 
   it('cross-links the security page from the PHI and sharing sections', () => {

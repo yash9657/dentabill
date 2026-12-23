@@ -51,14 +51,22 @@ const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
 export function Providers({
   children,
+  nonce,
 }: {
   readonly children: React.ReactNode;
+  /** The request's CSP nonce; without it the browser refuses Clerk's scripts. */
+  readonly nonce?: string | undefined;
 }): React.ReactElement {
   if (!PUBLISHABLE_KEY) {
     return <QueryProvider>{children}</QueryProvider>;
   }
   return (
-    <ClerkProvider appearance={CLERK_APPEARANCE} publishableKey={PUBLISHABLE_KEY}>
+    <ClerkProvider
+      appearance={CLERK_APPEARANCE}
+      publishableKey={PUBLISHABLE_KEY}
+      telemetry={false}
+      {...(nonce ? { nonce } : {})}
+    >
       <QueryProvider>{children}</QueryProvider>
     </ClerkProvider>
   );

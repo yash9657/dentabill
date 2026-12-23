@@ -21,7 +21,14 @@ export default mergeConfig(
       environment: 'jsdom',
       setupFiles: ['./test/setup.ts'],
       globals: false,
-      exclude: ['e2e/**', '**/dist/**', '**/node_modules/**', '**/.turbo/**', '**/.next/**'],
+      exclude: [
+        'e2e/**',
+        'e2e-prod/**',
+        '**/dist/**',
+        '**/node_modules/**',
+        '**/.turbo/**',
+        '**/.next/**',
+      ],
     },
   }),
 );

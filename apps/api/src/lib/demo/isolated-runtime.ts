@@ -55,6 +55,12 @@ export interface PrepareIsolatedDemoRuntimeInput {
   readonly environment: Readonly<Record<string, string | undefined>>;
 }
 
+/** Linux engine names carry the OpenSSL version, as in `schema-engine-debian-openssl-3.0.x`. */
+export function isSchemaEngine(name: string): boolean {
+  const platform = name.replace(/\.exe$/, '').replace(/-openssl-\d\.\d\.x$/, '');
+  return /^schema-engine-[a-z0-9-]+$/.test(platform);
+}
+
 async function readSchema(path: string): Promise<string> {
   const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
@@ -128,7 +134,7 @@ export async function prepareIsolatedDemoRuntime(
     const enginePackage = dirname(createRequire(prismaCli).resolve('@prisma/engines/package.json'));
     const engines = await readdir(enginePackage);
     const queryEngines = engines.filter((name) => /^libquery_engine-.*\.node$/.test(name));
-    const schemaEngines = engines.filter((name) => /^schema-engine-[^.]+(?:\.exe)?$/.test(name));
+    const schemaEngines = engines.filter(isSchemaEngine);
     const [queryEngine] = queryEngines;
     const [schemaEngine] = schemaEngines;
     if (queryEngines.length !== 1 || schemaEngines.length !== 1 || !queryEngine || !schemaEngine)

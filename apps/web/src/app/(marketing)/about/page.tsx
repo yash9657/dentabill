@@ -7,14 +7,14 @@ import { PageHero } from '../../../components/marketing/page-hero.js';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'DentaBill is a small team building one tool well: an AI voice agent that calls dental insurance payers so billing staff stop waiting on hold.',
+    'DentaBill is a small team building one tool well: an AI voice agent built to call dental insurance payers so billing staff can stop waiting on hold.',
   alternates: { canonical: '/about' },
 };
 
 const PRINCIPLES = [
   {
     title: 'PHI is the boundary',
-    body: 'Patient names, DOB, SSN, member IDs never reach our logs. Database access is org-scoped at the layer below the application, so cross-tenant access is a build-time error, not a code review heuristic. We assume any feature that requires us to log PHI is the wrong feature.',
+    body: 'We do not save full dates of birth in claim records, our API logger masks a set list of sensitive fields, and the dashboard shows you only claims that belong to your organisation. We assume any feature that requires us to log PHI is the wrong feature.',
   },
   {
     title: 'Calls are work, not magic',
@@ -43,9 +43,10 @@ export default function AboutPage(): React.ReactElement {
             action.
           </p>
           <p>
-            DentaBill does that one thing. An AI voice agent dials the payer, works through the
-            phone menu, holds, talks to a claims representative and returns a structured summary
-            your billing team can act on. The transcript and recording are kept for audit.
+            DentaBill is built for that one thing: an AI voice agent that dials the payer, works
+            through the phone menu, holds, talks to a claims representative and returns a structured
+            summary your billing team can act on. Today those calls are simulated. We have not
+            opened live calling yet.
           </p>
           <p>
             We are a small team. We chose dental billing because the workflow is concrete, the payer

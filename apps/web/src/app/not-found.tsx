@@ -12,7 +12,9 @@ export default function NotFound(): React.ReactElement {
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 px-4 py-16 text-center">
       <p className="text-caption text-gray-warm font-mono">404</p>
-      <SectionDisplay>Page not found.</SectionDisplay>
+      <SectionDisplay asChild>
+        <h1>Page not found.</h1>
+      </SectionDisplay>
       <p className="text-body text-gray-dark">
         The page you&apos;re looking for doesn&apos;t exist or has moved.
       </p>

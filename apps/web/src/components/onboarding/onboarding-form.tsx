@@ -140,7 +140,7 @@ function ClerkOnboardingForm(): React.ReactElement {
         if (response.status === 403) {
           setSubmitError({
             message:
-              'This account is not yet authorised. Write to hello@dentabill.example so we can sort it out.',
+              'This account is not yet authorised. Send us a message from the contact page so we can sort it out.',
           });
           return;
         }
@@ -153,7 +153,7 @@ function ClerkOnboardingForm(): React.ReactElement {
         }
         const message =
           (json as ApiErrorBody).message ??
-          'Could not save your onboarding details. Try again or write to hello@dentabill.example.';
+          'Could not save your onboarding details. Try again, or send us a message from the contact page.';
         setSubmitError({ message });
         return;
       }

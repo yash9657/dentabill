@@ -6,11 +6,11 @@ import { LegalDoc } from '../../../components/marketing/index.js';
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'DentaBill privacy policy. We collect the minimum information needed to call payers on your behalf, never sell or share patient data, and redact PHI from logs at the runtime layer.',
+    'DentaBill privacy policy. We collect the minimum information needed to follow up on claims, never sell patient data, and do not save full dates of birth in claim records.',
   alternates: { canonical: '/privacy' },
 };
 
-const EFFECTIVE_DATE = 'April 26, 2026';
+const EFFECTIVE_DATE = 'December 22, 2026';
 
 /**
  * /privacy — privacy policy.
@@ -31,7 +31,7 @@ export default function PrivacyPage(): React.ReactElement {
     <LegalDoc
       eyebrow="Privacy"
       title="A short, honest privacy policy."
-      lede="DentaBill collects the minimum information needed to call insurance payers on your behalf. We do not sell or share patient data. PHI is redacted from our logs by the runtime, before any application code can see it."
+      lede="DentaBill collects the minimum information needed to follow up on dental claims. Calls are simulated today, so please use made-up patient data. We do not sell patient data."
       effective={EFFECTIVE_DATE}
     >
       <h2>Information we collect</h2>
@@ -43,33 +43,33 @@ export default function PrivacyPage(): React.ReactElement {
           or by Clerk during authentication.
         </li>
         <li>
-          <strong>Claim information.</strong> The claims you upload via CSV. We hash patient dates
-          of birth with a per-organisation secret before they leave your dashboard, so the DOB never
-          touches our database in plain text. Member IDs are encrypted at rest.
+          <strong>Claim information.</strong> The claims you upload via CSV. The whole file,
+          including patient dates of birth, is sent to our API to be read. We do not save the full
+          date of birth in the claim record; we save the birth year and a keyed hash of the date.
+          Claim records, including member IDs, are kept in a database with encrypted storage.
         </li>
         <li>
-          <strong>Operational information.</strong> Call recordings, transcripts, and structured
-          summaries the agent produces. Recordings are encrypted at rest with AES-256 and
-          access-logged.
+          <strong>Operational information.</strong> Transcripts and structured summaries of calls.
+          Calls are simulated today, so there are no recordings of real conversations.
         </li>
       </ul>
       <p>
         We also collect the usual technical data a web application gathers from a browser: IP
         address, user agent, and the actions you take inside the dashboard. We use it for debugging,
-        fraud prevention, and product analytics. PHI never appears in this stream.
+        fraud prevention, and product analytics.
       </p>
 
       <h2>How we use information</h2>
       <p>
-        We use account and claim information to do the work you hired us to do: call payers,
-        navigate IVRs, talk to claims reps, and return structured status. We use operational
-        information to improve the agent and to give you an audit trail.
+        We use account and claim information to run the claim follow-up you ask for and return
+        structured status. We use operational information to improve the agent and to give you an
+        audit trail.
       </p>
       <p>
         We do not sell information. We do not share it with advertisers. We do not use claim
-        information to train general-purpose models. We do use Anthropic and Retell AI as{' '}
-        <a href="/security">sub-processors</a>; both are bound by data processing terms that
-        restrict use to the immediate task.
+        information to train general-purpose models. No AI vendor receives your claim data today:
+        calls and summaries are simulated. The <a href="/security">security page</a> lists who
+        processes data now and who we plan to add for live calling.
       </p>
 
       <h2>PHI specifically</h2>
@@ -79,21 +79,20 @@ export default function PrivacyPage(): React.ReactElement {
       </p>
       <ul>
         <li>
-          The <code className="font-mono text-[0.95em] text-black">@dentabill/logger</code> package
-          redacts PHI before any log line leaves the runtime. An application engineer who forgets
-          cannot leak PHI through a stray log statement.
+          Our API logger masks a set list of sensitive fields. It is a safeguard, not a guarantee:
+          it does not catch patient data in free text or in every field.
         </li>
         <li>
-          Patient DOBs are hashed with a per-organisation secret. We use the hash for IVR identity
-          verification with the payer; we cannot reverse it.
+          Our API receives the full date of birth in your CSV. It saves the birth year and a keyed
+          hash in the claim record, not the full date.
         </li>
         <li>
-          Every database read is org-scoped at a layer below the application. Cross-tenant access is
-          a build-time error, not a code review heuristic.
+          When you open claims in the dashboard, our API returns only those that belong to your
+          organisation.
         </li>
         <li>
-          Call recordings containing PHI are encrypted at rest, retained for the period your BAA
-          specifies, and purgeable on request within seven days.
+          We sign a BAA before any real patient data is used. It sets how long call recordings are
+          kept once live calling opens.
         </li>
       </ul>
       <p>
@@ -122,27 +121,24 @@ export default function PrivacyPage(): React.ReactElement {
       <h2>Retention and deletion</h2>
       <p>
         Account information is retained for the life of your DentaBill account. Claim information is
-        retained per your BAA, typically six years. Call recordings are retained per your BAA,
-        typically two years.
+        retained per your BAA, typically six years. There are no call recordings while calls are
+        simulated.
       </p>
       <p>
-        You can delete an organisation, including all of its claim and call data, from the Settings
-        page in the dashboard. Deletion is hard delete, not soft delete: the rows are removed from
-        the primary database, and recordings are purged from object storage within seven days.
-        Backups roll off within thirty days.
+        To ask us to delete an organisation and its claim and call data, write to us through{' '}
+        <a href="/contact">our contact form</a>.
       </p>
 
       <h2>Your rights</h2>
       <p>
         You have the right to access, correct, and delete your information. For account information,
-        the controls are in the dashboard. For claim information that needs to be corrected (typo in
-        patient name, wrong member ID), edit the row in the claim detail page; we audit-log the
-        change. For deletion, see the previous section.
+        the controls are in the dashboard. To correct claim information, such as a wrong member ID,
+        write to us through <a href="/contact">our contact form</a>. For deletion, see the previous
+        section.
       </p>
       <p>
-        If you are a California resident exercising rights under the CCPA, write to{' '}
-        <a href="mailto:privacy@dentabill.example">privacy@dentabill.example</a>. We respond within
-        30 days.
+        If you are a California resident exercising rights under the CCPA, write to us through{' '}
+        <a href="/contact">our contact form</a>. We respond within 30 days.
       </p>
 
       <h2>Children</h2>
@@ -161,10 +157,8 @@ export default function PrivacyPage(): React.ReactElement {
 
       <h2>Contact</h2>
       <p>
-        Privacy questions: <a href="mailto:privacy@dentabill.example">privacy@dentabill.example</a>.
-        BAA questions: <a href="mailto:legal@dentabill.example">legal@dentabill.example</a>.
-        Security findings:{' '}
-        <a href="mailto:security@dentabill.example">security@dentabill.example</a>.
+        Send privacy questions, BAA questions and security findings through{' '}
+        <a href="/contact">our contact form</a>.
       </p>
     </LegalDoc>
   );

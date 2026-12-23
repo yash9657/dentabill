@@ -16,11 +16,11 @@ describe('/security', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /patient names never reach our application logs/i,
+        name: /how we handle patient data today/i,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /sign a baa with every customer/i }),
+      screen.getByRole('heading', { level: 2, name: /sign a baa before any real patient data/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: /vendors we share data with/i }),
@@ -33,14 +33,21 @@ describe('/security', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the sub-processor table with three columns and at least eight rows', () => {
+  it('says what happens to dates of birth without claiming they stay in the browser', () => {
+    const { container } = render(<SecurityPage />);
+    expect(container).toHaveTextContent(/whole file, including patient dates of birth, is sent/i);
+    expect(container).toHaveTextContent(/do not save the full date of birth in the claim record/i);
+    expect(container).not.toHaveTextContent(/before they leave|cannot leak|build-time error/i);
+  });
+
+  it('renders the sub-processor table with three columns and every vendor in use', () => {
     render(<SecurityPage />);
     const table = screen.getByRole('table');
     expect(table).toBeInTheDocument();
     const headerCells = screen.getAllByRole('columnheader');
     expect(headerCells).toHaveLength(3);
     const dataRows = screen.getAllByRole('row').filter((r) => r.querySelectorAll('td').length > 0);
-    expect(dataRows.length).toBeGreaterThanOrEqual(8);
+    expect(dataRows.length).toBeGreaterThanOrEqual(5);
   });
 
   it('routes legal, security, and disclosure inquiries to the contact form', () => {

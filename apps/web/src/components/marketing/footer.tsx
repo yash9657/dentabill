@@ -58,8 +58,8 @@ export function MarketingFooter(): React.ReactElement {
             <Wordmark size="lg" className="text-white" />
           </Link>
           <p className="text-caption max-w-sm text-balance">
-            AI voice agents that call dental insurance payers, navigate IVRs, and return structured
-            claim status to your billing team.
+            An AI voice agent built to call dental insurance payers and bring claim status back to
+            your billing team. Calls are simulated today.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function MarketingFooter(): React.ReactElement {
       <div className="border-t border-white/25">
         <div className="text-caption page-container flex flex-col items-start gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} DentaBill. All rights reserved.</p>
-          <p>HIPAA-aware by design. BAA available on request.</p>
+          <p>Please use made-up patient data until live calling opens.</p>
         </div>
       </div>
     </footer>

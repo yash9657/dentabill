@@ -1,6 +1,16 @@
 # Session Context
 
-_Last updated: 2026-12-22 (live-call landing, ADR-089)._
+_Last updated: 2026-12-22 (post-launch fixes, ADR-090)._
+
+## 2026-12-22: post-launch fixes (ADR-090)
+
+Branch `fix/post-launch`, cut from `origin/main` after #140. Sign-in now works under the enforced
+CSP; the box in the sky on Linux was the wave canvas and is fixed; the four demo API test files
+failed because the schema engine filename check refused the dots in Linux names. Public copy says
+calls are simulated. Privacy, security, FAQ, about and terms now describe data handling as the code
+does it (ADR-090, item 6).
+Next, for the owner: review the pull request, set the three contact email variables on the web
+project before deploying, move Clerk to a production instance, and send the Spectrum report.
 
 ## 2026-12-22: live-call landing and sky palette (ADR-089)
 

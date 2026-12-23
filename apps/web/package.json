@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "e2e": "playwright test",
+    "e2e:csp": "playwright test --config playwright.csp.config.ts",
     "e2e:install": "playwright install --with-deps",
     "analyze": "ANALYZE=1 next build",
     "check:bundle": "node scripts/check-bundle-budget.mjs",

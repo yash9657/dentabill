@@ -231,7 +231,7 @@ export function LiveCall({ title, lede, actions }: LiveCallProps): React.ReactEl
             {actions}
             <button type="button" className="listen-button" onClick={() => void play()}>
               <Play aria-hidden size={15} fill="currentColor" />
-              Hear it make a call
+              Hear a sample call
             </button>
           </div>
         </div>

@@ -34,7 +34,7 @@ describe('<LiveCall />', () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     const user = userEvent.setup();
     renderCall();
-    await user.click(screen.getByRole('button', { name: 'Hear it make a call' }));
+    await user.click(screen.getByRole('button', { name: 'Hear a sample call' }));
     expect(play).toHaveBeenCalledOnce();
     const stop = await screen.findByRole('button', { name: 'Stop the call' });
     await waitFor(() => {
@@ -48,7 +48,7 @@ describe('<LiveCall />', () => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new Error('blocked'));
     const user = userEvent.setup();
     renderCall();
-    await user.click(screen.getByRole('button', { name: 'Hear it make a call' }));
+    await user.click(screen.getByRole('button', { name: 'Hear a sample call' }));
     expect(screen.queryByRole('button', { name: 'Stop the call' })).toBeNull();
   });
 });

@@ -67,7 +67,12 @@ function stampRequestNonce(request: NextRequest): {
 } {
   const nonce = generateNonce();
   const isProd = process.env.NODE_ENV === 'production';
-  const csp = buildCsp({ nonce, isProd });
+  const csp = buildCsp({
+    nonce,
+    isProd,
+    clerkPublishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+    apiUrl: process.env.NEXT_PUBLIC_API_URL,
+  });
   const cspHeader = cspHeaderName(isProd);
 
   const requestHeaders = new Headers(request.headers);

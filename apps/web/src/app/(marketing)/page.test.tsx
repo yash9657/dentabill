@@ -11,7 +11,7 @@ describe('HomePage', () => {
   it('explains the product and exposes the main calls to action', () => {
     render(<HomePage />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'AI that calls dental insurance for you',
+      'AI built to call dental insurance for you',
     );
     for (const link of screen.getAllByRole('link', { name: 'Get started free' }))
       expect(link).toHaveAttribute('href', '/sign-up');
@@ -19,7 +19,7 @@ describe('HomePage', () => {
   });
   it('presents the captioned synthetic walkthrough with native playback controls', () => {
     render(<HomePage />);
-    expect(screen.getByRole('region', { name: 'Watch DentaBill make a call' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Watch a simulated call' })).toBeVisible();
     expect(screen.getByText('67 seconds · synthetic demo')).toBeVisible();
     expect(screen.getByText('English captions')).toBeVisible();
     const video = screen.getByLabelText('DentaBill product walkthrough with synthetic data');

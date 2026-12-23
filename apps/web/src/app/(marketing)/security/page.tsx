@@ -71,28 +71,25 @@ function Header(): React.ReactElement {
 function HipaaStance(): React.ReactElement {
   return (
     <section aria-labelledby="hipaa-heading" className="page-container page-section split">
-      <h2 id="hipaa-heading">Patient names never reach our application logs.</h2>
+      <h2 id="hipaa-heading">How we handle patient data today.</h2>
       <div className="reading">
         <p>
-          The <code className="font-mono text-[0.95em] text-black">@dentabill/logger</code> package
-          redacts patient names, dates of birth, member IDs, and Social Security numbers before any
-          log line leaves the runtime. The redaction is applied at the transport layer, so an
-          application engineer who forgets cannot leak PHI through a stray{' '}
-          <code className="font-mono text-[0.95em] text-black">console.log</code>.
+          When you upload a CSV, the whole file, including patient dates of birth, is sent to our
+          API to be read. We do not save the full date of birth in the claim record; we save the
+          birth year and a keyed hash of the date. Claim records, including member IDs, are kept in
+          a database with encrypted storage.
         </p>
         <p>
-          Patient dates of birth are hashed with a per-organisation secret before they leave the
-          dashboard. The DOB never touches our database in plain text. We use the hash for IVR
-          identity verification with the payer; we cannot reverse it.
+          Our API logger masks a set list of sensitive fields. It is a safeguard, not a guarantee:
+          it does not catch patient data in free text or in every field.
         </p>
         <p>
-          Every database read is org-scoped at a layer below the application. Cross-tenant access is
-          a build-time error, not a code review heuristic. A developer cannot accidentally read
-          another organisation&apos;s data even if the application code is wrong.
+          When you open claims in the dashboard, our API returns only those that belong to your
+          organisation.
         </p>
         <p>
-          Call recordings are encrypted at rest with AES-256 and access-logged. They are retained
-          for the period your BAA specifies and are purgeable on request within seven days.
+          Calls are simulated today, so there are no recordings of real conversations. Your BAA will
+          set how long recordings are kept once live calling opens.
         </p>
       </div>
     </section>
@@ -102,17 +99,16 @@ function HipaaStance(): React.ReactElement {
 function Baa(): React.ReactElement {
   return (
     <section aria-labelledby="baa-heading" className="page-container page-section split">
-      <h2 id="baa-heading">We sign a BAA with every customer.</h2>
+      <h2 id="baa-heading">We sign a BAA before any real patient data.</h2>
       <div className="reading">
         <p>
-          DentaBill is a HIPAA Business Associate. We sign a BAA before any production data touches
-          our system. Our standard BAA is based on the OCR Sample Business Associate Agreement and
-          is available for legal review on request.
+          Until then, please use made-up data. We sign a BAA with your practice before any real
+          patient information touches our system. Our standard BAA is based on the OCR Sample
+          Business Associate Agreement and is available for legal review on request.
         </p>
         <p>
-          We do not gate features behind tier on the BAA. Starter, Professional, and Enterprise
-          customers all have the same BAA available. The Enterprise tier adds the option of mutual
-          NDA and a customer-redlined version.
+          DentaBill has no paid tiers, so every practice is offered the same agreement. If you need
+          a mutual NDA or a redlined version, ask us.
         </p>
         <p>
           To request a draft BAA, write to <a href="/contact">our legal contact form</a>. We respond
@@ -130,15 +126,19 @@ interface SubProcessor {
 }
 
 const SUB_PROCESSORS: readonly SubProcessor[] = [
-  { name: 'Clerk', purpose: 'Authentication and organisation management', region: 'United States' },
-  { name: 'Neon (Postgres)', purpose: 'Primary application database', region: 'United States' },
-  { name: 'Upstash (Redis)', purpose: 'Job queue and rate limiting', region: 'United States' },
-  { name: 'Retell AI', purpose: 'Voice synthesis and speech-to-text', region: 'United States' },
-  { name: 'Anthropic', purpose: 'Post-call summarisation', region: 'United States' },
-  { name: 'AWS S3', purpose: 'Encrypted call recording storage', region: 'us-east-1' },
-  { name: 'Stripe', purpose: 'Payment processing (no PHI)', region: 'United States' },
-  { name: 'Resend', purpose: 'Transactional email (no PHI)', region: 'United States' },
-  { name: 'Sentry', purpose: 'Error monitoring (PHI-redacted)', region: 'United States' },
+  { name: 'Clerk', purpose: 'Sign-in and organisation management', region: 'United States' },
+  { name: 'Vercel', purpose: 'Website and dashboard hosting', region: 'Global network' },
+  { name: 'AWS', purpose: 'API, job queue and primary database', region: 'us-east-1' },
+  {
+    name: 'Retell AI',
+    purpose: 'Planned for live calls: voice and speech-to-text. Not in use.',
+    region: 'United States',
+  },
+  {
+    name: 'Fireworks AI',
+    purpose: 'Planned for call summaries. Not in use.',
+    region: 'United States',
+  },
 ];
 
 function SubProcessors(): React.ReactElement {
@@ -205,8 +205,8 @@ function Disclosure(): React.ReactElement {
           good-faith researchers operating within the scope below.
         </p>
         <p className="text-body-standard">
-          <strong className="text-black">In scope:</strong> dentabill.example, the application at
-          app.dentabill.example, and the API at api.dentabill.example.{' '}
+          <strong className="text-black">In scope:</strong> usedentabill.xyz, including the
+          dashboard, and the API at api.usedentabill.xyz.{' '}
           <strong className="text-black">Out of scope:</strong> social engineering, denial of
           service, or any test that touches a customer&apos;s real PHI.
         </p>
@@ -221,13 +221,12 @@ function ComplianceRoadmap(): React.ReactElement {
       <h2 id="compliance-heading">Where we are on SOC 2 and the public status page.</h2>
       <div className="reading">
         <p>
-          SOC 2 Type II is in progress with an external auditor. We expect a Type I letter in the
-          next quarter and a Type II report after a 6-month observation window. We are happy to
-          share our control narrative under NDA in the interim.
+          We do not have a SOC 2 report yet. We are happy to walk your reviewer through our controls
+          in the meantime.
         </p>
         <p>
-          A public status page lands with the production deployment in Phase 5. Until then, incident
-          communication runs through the email address in your BAA contact block.
+          We do not have a public status page yet. If an incident affects you, we will contact your
+          practice directly.
         </p>
       </div>
     </section>

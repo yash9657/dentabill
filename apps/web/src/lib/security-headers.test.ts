@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   buildCsp,
+  clerkOrigin,
   cspHeaderName,
   generateNonce,
   getStaticSecurityHeaders,
@@ -83,6 +84,74 @@ describe('security-headers — buildCsp()', () => {
     expect(csp).toContain(`worker-src 'self' blob:`);
     expect(csp).toContain(`font-src 'self' data:`);
     expect(csp).toContain(`connect-src 'self'`);
+  });
+});
+
+const directive = (csp: string, name: string): string[] =>
+  csp
+    .split('; ')
+    .find((part) => part.startsWith(`${name} `))
+    ?.split(' ')
+    .slice(1) ?? [];
+
+const key = (mode: 'test' | 'live', host: string): string => `pk_${mode}_${btoa(`${host}$`)}`;
+
+describe('security-headers — clerkOrigin()', () => {
+  it.each([
+    ['test', 'vocal-example-15.clerk.accounts.dev'],
+    ['live', 'clerk.usedentabill.xyz'],
+  ] as const)('reads the host from a %s key', (mode, host) => {
+    expect(clerkOrigin(key(mode, host))).toBe(`https://${host}`);
+  });
+
+  it.each([
+    undefined,
+    '',
+    'pk_test_',
+    'pk_test_!!!',
+    `pk_test_${btoa('clerk.example.com')}`,
+    key('test', "x.com; script-src 'unsafe-inline'"),
+    key('test', '*'),
+    `sk_test_${btoa('clerk.example.com$')}`,
+  ])('allows nothing for a missing or malformed key: %s', (value) => {
+    expect(clerkOrigin(value)).toBeNull();
+  });
+});
+
+describe('security-headers — sign-in and API sources', () => {
+  const csp = buildCsp({
+    nonce: 'n',
+    isProd: true,
+    clerkPublishableKey: key('live', 'clerk.usedentabill.xyz'),
+    apiUrl: 'https://api.usedentabill.xyz/v1',
+  });
+
+  it('allows requests to the exact Clerk host, its abuse check and the API origin', () => {
+    expect(directive(csp, 'connect-src')).toEqual([
+      `'self'`,
+      'https://api.usedentabill.xyz',
+      'https://clerk.usedentabill.xyz',
+      'https://*.protect.clerk.com:*',
+    ]);
+  });
+
+  it('allows the bot check frame and Clerk avatars', () => {
+    expect(directive(csp, 'frame-src')).toEqual([
+      `'self'`,
+      'https://challenges.cloudflare.com',
+      'https://*.protect.clerk.com',
+    ]);
+    expect(directive(csp, 'img-src')).toContain('https://img.clerk.com');
+  });
+
+  it('keeps scripts on the nonce and strict-dynamic alone', () => {
+    expect(directive(csp, 'script-src')).toEqual([`'self'`, `'nonce-n'`, `'strict-dynamic'`]);
+  });
+
+  it('adds nothing without Clerk or a cross-origin API', () => {
+    const bare = buildCsp({ nonce: 'n', isProd: true, apiUrl: 'not a url' });
+    expect(directive(bare, 'connect-src')).toEqual([`'self'`]);
+    expect(directive(bare, 'frame-src')).toEqual([`'none'`]);
   });
 });
 

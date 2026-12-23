@@ -2407,3 +2407,25 @@ live sites (`docs/HANDOFF_LANDING_REDESIGN.md`), and the owner chose “Live cal
 4. The scene must stop off screen, hold still under reduced motion, fall back to CSS without WebGL,
    and give assistive technology the full transcript.
 5. The film, poster, transcript page, logos and app icons were re-rendered in the new palette.
+
+## ADR-090 — Post-launch fixes: enforced CSP for sign-in, honest calling copy, real contact delivery
+
+**Date:** 2026-12-22. **Status:** proposed, in the pull request from `fix/post-launch`.
+
+1. The CSP allows the one Clerk host encoded in the publishable key, Clerk's bot and abuse checks,
+   and the API origin. Scripts still need the nonce with `'strict-dynamic'`. Development and
+   production Clerk instances follow the same rule. Clerk telemetry is off, so its host stays
+   blocked.
+2. `pnpm --filter @dentabill/web run e2e:csp` checks sign-in on a production build with made-up
+   keys. `next dev` only reports violations, which is why the main suite missed this.
+3. Production runs `DEMO_AUTOPILOT` with no telephony or model keys (`infra/aws/main.tf`), so public
+   pages say calls are simulated. The vendor table lists what production uses and marks Retell and
+   Fireworks as planned. The SOC 2 progress claim is gone because nothing supports it.
+4. `/v1/contact` emails the team through Resend and acks only when Resend accepts. In production it
+   answers 503 until `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` are set.
+5. The placeholder `dentabill.example` mailboxes are replaced by the contact form.
+6. Public data-handling copy follows the code. The browser sends the whole CSV to the API, which
+   saves the birth year and a keyed SHA-256 of the date of birth (one secret per deployment, mixed
+   with the organisation ID), not the full date. Pages claim storage-level encryption only, describe
+   the logger as a field mask, and send deletion and correction requests to the contact form because
+   the dashboard can do neither for stored claim data.

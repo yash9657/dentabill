@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
 };
 
-const EFFECTIVE_DATE = 'April 26, 2026';
+const EFFECTIVE_DATE = 'December 22, 2026';
 
 /**
  * /terms — terms of service.
@@ -42,12 +42,9 @@ export default function TermsPage(): React.ReactElement {
       >
         <strong className="text-black">Status:</strong> draft template. Per ADR-029,
         attorney-reviewed terms replace this document before we accept paid customers in production.
-        If you need a marked-up version for redline, write to{' '}
-        <a
-          className="text-black underline underline-offset-2"
-          href="mailto:legal@dentabill.example"
-        >
-          legal@dentabill.example
+        If you need a marked-up version for redline, use{' '}
+        <a className="text-black underline underline-offset-2" href="/contact">
+          our contact form
         </a>
         .
       </p>
@@ -62,9 +59,11 @@ export default function TermsPage(): React.ReactElement {
 
       <h2>2. The service</h2>
       <p>
-        DentaBill is an AI voice agent that calls dental insurance payers on your behalf, navigates
-        IVRs, talks to claims representatives, and returns structured claim status. The service is
-        described in product detail elsewhere on this site.
+        DentaBill is an AI voice agent built to call dental insurance payers on your behalf,
+        navigate IVRs, talk to claims representatives, and return structured claim status. Calls are
+        simulated until we announce live calling. Do not enter real patient information before we
+        have signed a BAA with you. The service is described in product detail elsewhere on this
+        site.
       </p>
       <p>
         We may update, change, or remove features. We will not remove a feature your billing depends
@@ -74,13 +73,12 @@ export default function TermsPage(): React.ReactElement {
       <h2>3. Account terms</h2>
       <p>
         You are responsible for keeping your account credentials confidential and for the activity
-        that occurs under your account. Notify us immediately at{' '}
-        <a href="mailto:security@dentabill.example">security@dentabill.example</a> if you suspect
-        unauthorised access.
+        that occurs under your account. Notify us immediately through{' '}
+        <a href="/contact">our contact form</a> if you suspect unauthorised access.
       </p>
       <p>
         You may add as many team members from your practice as you want. There is no per-seat fee.
-        Pricing is on call volume only, as described on the <a href="/pricing">pricing page</a>.
+        DentaBill is free for practices, as described on the <a href="/pricing">pricing page</a>.
       </p>
 
       <h2>4. Acceptable use</h2>
@@ -97,22 +95,14 @@ export default function TermsPage(): React.ReactElement {
 
       <h2>5. Payment</h2>
       <p>
-        Pricing is per call. Starter is free for the first fifty claims a month. Above that, the
-        per-call rate applies as published on the pricing page. Invoices are issued monthly, payable
-        within 15 days of issue. Past-due accounts are suspended after 30 days; data is retained for
-        60 days from suspension before deletion.
-      </p>
-      <p>
-        Pricing changes are notified at least 60 days before they take effect. Existing customers
-        keep the prior rate for the duration of any committed period.
+        DentaBill is free for dental practices. There are no tiers, per-call charges or per-seat
+        fees, and we do not ask for a card.
       </p>
 
       <h2>6. Term and termination</h2>
       <p>
-        Either party can terminate the agreement at any time. To terminate your account, delete it
-        from the Settings page or write to{' '}
-        <a href="mailto:legal@dentabill.example">legal@dentabill.example</a>. Termination takes
-        effect at the end of the current billing cycle.
+        Either party can terminate the agreement at any time. To terminate your account, write to us
+        through <a href="/contact">our contact form</a>.
       </p>
       <p>
         On termination, we ship an export of your data in CSV the same business day and delete it
@@ -160,10 +150,8 @@ export default function TermsPage(): React.ReactElement {
 
       <h2>12. Contact</h2>
       <p>
-        Questions about these terms:{' '}
-        <a href="mailto:legal@dentabill.example">legal@dentabill.example</a>. Privacy questions:{' '}
-        <a href="mailto:privacy@dentabill.example">privacy@dentabill.example</a>. Security findings:{' '}
-        <a href="mailto:security@dentabill.example">security@dentabill.example</a>.
+        Send questions about these terms, privacy or security through{' '}
+        <a href="/contact">our contact form</a>.
       </p>
     </LegalDoc>
   );

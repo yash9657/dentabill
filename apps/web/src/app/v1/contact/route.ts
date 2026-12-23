@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { contactDeliveryConfig, deliverContactMessage } from '../../../lib/contact-delivery.js';
 import { ContactFormSchema } from '../../../lib/contact-schema.js';
 import { recordHit, type RateLimitConfig } from '../../../lib/rate-limit-memory.js';
 
@@ -8,16 +9,12 @@ import { recordHit, type RateLimitConfig } from '../../../lib/rate-limit-memory.
  *
  * Validates the body against the shared Zod schema (so the same
  * messages surface client-side and server-side), rate-limits per
- * source IP (5 messages per IP per hour), and acks 204 on success.
+ * source IP (5 messages per IP per hour), emails the message to the
+ * team through Resend, and acks 204 only once it was accepted.
  *
- * What it does NOT do, deliberately:
- *
- *   - Send email. Resend ingestion lives in `apps/api` once the API
- *     is wired up; until then a successful submission is logged in
- *     a structured form to stdout for the operator to pick up.
- *   - Persist to the database. The web edge has no DB credentials
- *     and is intentionally stateless.
- *   - Set a cookie or any session state.
+ * Production answers 503 when RESEND_API_KEY, RESEND_FROM_EMAIL or
+ * CONTACT_TO_EMAIL is missing, because the form promises a reply. Dev
+ * and tests skip the email and ack.
  *
  * Failure modes return application/json with `{ message }` so the
  * client can surface the message inline. Validation errors collapse
@@ -70,23 +67,24 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // Structured stderr log — picked up by the runtime logger in
-  // production and by the operator's tail in dev. We use console.error
-  // because no-console only allows error-level messages on the edge;
-  // contact-form submissions are operational events the operator is
-  // expected to read, not application errors. PHI redaction is a
-  // no-op here since contact-form fields are not PHI.
-  console.error(
-    JSON.stringify({
-      level: 'info',
-      event: 'contact-form-submitted',
-      receivedAt: new Date().toISOString(),
-      ip,
-      payload: parsed.data,
-    }),
-  );
+  const delivery = contactDeliveryConfig(process.env);
+  const canPretend = !delivery && process.env.NODE_ENV !== 'production';
+  const delivered = delivery ? await deliverContactMessage(delivery, parsed.data) : canPretend;
+  if (!delivered) {
+    // The message itself stays out of the log: it holds a person's contact details.
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        event: 'contact-form-undelivered',
+        reason: delivery ? 'provider-rejected' : 'not-configured',
+        receivedAt: new Date().toISOString(),
+      }),
+    );
+    return NextResponse.json(
+      { message: 'We could not send your message just now. Please try again later.' },
+      { status: 503 },
+    );
+  }
 
   return new NextResponse(null, { status: 204 });
 }
-
-export const runtime = 'edge';

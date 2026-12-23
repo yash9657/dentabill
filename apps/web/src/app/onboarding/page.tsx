@@ -49,9 +49,9 @@ export default async function OnboardingPage(): Promise<React.ReactElement> {
           Set up your practice
         </h1>
         <p className="text-body text-gray-dark mb-8 max-w-prose">
-          DentaBill calls payers on behalf of your practice. The fields below tell us who you are,
-          where you are, and which payers your billers chase claims with most. You can change all of
-          these later from Settings.
+          DentaBill is built to call payers for your practice; calls are simulated for now. The
+          fields below tell us who you are, where you are, and which payers your billers chase
+          claims with most. You can change all of these later from Settings.
         </p>
 
         <OnboardingForm />
